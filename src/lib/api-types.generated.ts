@@ -96,7 +96,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Register a new user account (Phase 1B) */
+        /** Register a new user account */
         post: {
             parameters: {
                 query?: never;
@@ -104,16 +104,24 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RegisterRequest"];
+                };
+            };
             responses: {
-                /** @description Registered */
+                /** @description Registered and authenticated */
                 201: {
                     headers: {
+                        "X-Request-Id": components["headers"]["XRequestId"];
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
                 };
                 400: components["responses"]["ProblemResponse"];
+                409: components["responses"]["ProblemResponse"];
             };
         };
         delete?: never;
@@ -131,7 +139,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Authenticate with email and password (Phase 1B) */
+        /** Authenticate with email and password */
         post: {
             parameters: {
                 query?: never;
@@ -139,16 +147,65 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LoginRequest"];
+                };
+            };
             responses: {
                 /** @description Authenticated */
                 200: {
                     headers: {
+                        "X-Request-Id": components["headers"]["XRequestId"];
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
                 };
                 401: components["responses"]["ProblemResponse"];
+                429: components["responses"]["ProblemResponse"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Authenticate or link account with Google OAuth token/code */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GoogleAuthRequest"];
+                };
+            };
+            responses: {
+                /** @description Authenticated via Google */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
+                };
+                503: components["responses"]["ProblemResponse"];
             };
         };
         delete?: never;
@@ -166,7 +223,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Rotate refresh token cookie and issue a new access token (Phase 1B) */
+        /** Rotate refresh token cookie and issue a new access token */
         post: {
             parameters: {
                 query?: never;
@@ -181,7 +238,9 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
                 };
                 401: components["responses"]["ProblemResponse"];
             };
@@ -201,7 +260,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Revoke current session refresh token and access token (Phase 1B) */
+        /** Revoke current session refresh token and access token */
         post: {
             parameters: {
                 query?: never;
@@ -235,7 +294,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Revoke all active refresh token families for user (Phase 1B) */
+        /** Revoke all active refresh token families and access tokens for caller */
         post: {
             parameters: {
                 query?: never;
@@ -252,6 +311,7 @@ export interface paths {
                     };
                     content?: never;
                 };
+                401: components["responses"]["ProblemResponse"];
             };
         };
         delete?: never;
@@ -269,7 +329,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Request password reset email without user enumeration (Phase 1B) */
+        /** Request password reset email without user enumeration */
         post: {
             parameters: {
                 query?: never;
@@ -277,14 +337,20 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ForgotPasswordRequest"];
+                };
+            };
             responses: {
-                /** @description Accepted */
+                /** @description Request accepted */
                 202: {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["GenericMessageResponse"];
+                    };
                 };
             };
         };
@@ -303,7 +369,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Reset password with single-use token (Phase 1B) */
+        /** Reset password with single-use reset token */
         post: {
             parameters: {
                 query?: never;
@@ -311,15 +377,23 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ResetPasswordRequest"];
+                };
+            };
             responses: {
-                /** @description Password reset */
+                /** @description Password reset succeeded */
                 200: {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["GenericMessageResponse"];
+                    };
                 };
+                400: components["responses"]["ProblemResponse"];
+                422: components["responses"]["ProblemResponse"];
             };
         };
         delete?: never;
@@ -335,7 +409,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Fetch authenticated user profile (Phase 1B) */
+        /** Fetch authenticated user profile */
         get: {
             parameters: {
                 query?: never;
@@ -350,9 +424,111 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["UserProfileResponse"];
+                    };
                 };
                 401: components["responses"]["ProblemResponse"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update authenticated user profile (name, phone, saved city) */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateProfileRequest"];
+                };
+            };
+            responses: {
+                /** @description Profile updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserProfileResponse"];
+                    };
+                };
+                400: components["responses"]["ProblemResponse"];
+                401: components["responses"]["ProblemResponse"];
+            };
+        };
+        trace?: never;
+    };
+    "/organizer/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Organizer studio overview summary (ORGANIZER or ADMIN role) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Organizer studio summary */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RoleAreaSummaryResponse"];
+                    };
+                };
+                403: components["responses"]["ProblemResponse"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform administration overview (ADMIN role only) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Admin console overview */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RoleAreaSummaryResponse"];
+                    };
+                };
+                403: components["responses"]["ProblemResponse"];
             };
         };
         put?: never;
@@ -1039,6 +1215,75 @@ export interface components {
             components: {
                 [key: string]: components["schemas"]["ComponentStatus"];
             };
+        };
+        /** @enum {string} */
+        UserRole: "USER" | "ORGANIZER" | "ADMIN";
+        RegisterRequest: {
+            fullName: string;
+            /** Format: email */
+            email: string;
+            password: string;
+            phone?: string | null;
+            /** Format: uuid */
+            savedCityId?: string | null;
+        };
+        LoginRequest: {
+            /** Format: email */
+            email: string;
+            password: string;
+            /** @default true */
+            keepMeSignedIn: boolean;
+        };
+        GoogleAuthRequest: {
+            idToken?: string;
+            authorizationCode?: string;
+        };
+        ForgotPasswordRequest: {
+            /** Format: email */
+            email: string;
+        };
+        ResetPasswordRequest: {
+            token: string;
+            newPassword: string;
+        };
+        UpdateProfileRequest: {
+            fullName: string;
+            phone?: string | null;
+            /** Format: uuid */
+            savedCityId?: string | null;
+        };
+        UserProfileResponse: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            /** Format: email */
+            email: string;
+            phone?: string | null;
+            role: components["schemas"]["UserRole"];
+            /** Format: uuid */
+            savedCityId?: string | null;
+            savedCitySlug?: string | null;
+            savedCityName?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AuthResponse: {
+            accessToken: string;
+            /** @example Bearer */
+            tokenType: string;
+            /** Format: int64 */
+            expiresInSeconds: number;
+            user: components["schemas"]["UserProfileResponse"];
+        };
+        GenericMessageResponse: {
+            message: string;
+        };
+        RoleAreaSummaryResponse: {
+            area: string;
+            role: components["schemas"]["UserRole"];
+            message: string;
+            /** Format: int64 */
+            managedEventCount: number;
         };
     };
     responses: {

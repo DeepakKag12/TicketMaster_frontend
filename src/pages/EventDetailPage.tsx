@@ -141,7 +141,7 @@ export function EventDetailPage() {
 
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-indigo-500 text-white">{event.category}</Badge>
+              <Badge className="bg-primary text-primary-foreground">{event.category}</Badge>
               <Badge className="bg-white/15 text-white">{event.genre}</Badge>
               <Badge className="bg-white/15 text-white">{event.language}</Badge>
               {event.ageRating && (
@@ -155,12 +155,12 @@ export function EventDetailPage() {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                <Clock className="h-4 w-4 text-rose-300" aria-hidden="true" />
                 {event.durationMins} mins
               </span>
               {primaryVenue && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-rose-300" aria-hidden="true" />
                   {primaryVenue.name}, {primaryVenue.cityName}
                 </span>
               )}

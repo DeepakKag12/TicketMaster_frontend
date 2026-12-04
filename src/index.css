@@ -7,25 +7,25 @@
 :root {
   color-scheme: light dark;
 
-  --bg-header: #0f172a;
-  --bg-canvas-light: #f4f6f9;
-  --bg-canvas-dark: #090d16;
+  --bg-header: #1a1d29;
+  --bg-canvas-light: #f5f5f7;
+  --bg-canvas-dark: #0b0d14;
   --bg-surface-light: #ffffff;
-  --bg-surface-dark: #111827;
-  --bg-surface-muted-light: #e9eef5;
-  --bg-surface-muted-dark: #1e293b;
-  --text-primary-light: #0f172a;
+  --bg-surface-dark: #131622;
+  --bg-surface-muted-light: #ebedf2;
+  --bg-surface-muted-dark: #1e2233;
+  --text-primary-light: #141722;
   --text-primary-dark: #f8fafc;
-  --text-muted-light: #475569;
-  --text-muted-dark: #94a3b8;
-  --border-subtle-light: #dce3ec;
-  --border-subtle-dark: #253349;
+  --text-muted-light: #525866;
+  --text-muted-dark: #9ba3b5;
+  --border-subtle-light: #e2e5ec;
+  --border-subtle-dark: #262b3d;
 
-  /* Original ShowPass primary accent: Electric Indigo */
-  --accent-primary-light: #4f46e5;
-  --accent-primary-dark: #6366f1;
-  --accent-primary-hover-light: #4338ca;
-  --accent-primary-hover-dark: #4f46e5;
+  /* Original ShowPass primary accent: Crimson Rose (distinct from #F84464) */
+  --accent-primary-light: #e23758;
+  --accent-primary-dark: #f04d6d;
+  --accent-primary-hover-light: #c92a49;
+  --accent-primary-hover-dark: #e23758;
   --accent-primary-fg: #ffffff;
 
   --color-success: #16a34a;

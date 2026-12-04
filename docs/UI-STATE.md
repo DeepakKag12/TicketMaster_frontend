@@ -85,3 +85,18 @@
 - [organizer-desktop.png](screenshots/organizer-desktop.png) (`1280px` Organizer Studio KPIs & Recharts section analytics)
 - [scanner-desktop.png](screenshots/scanner-desktop.png) (`1280px` Gate Scanner PWA online/offline mode & manifest controls)
 - [admin-desktop.png](screenshots/admin-desktop.png) (`1280px` Admin Console overview, organizer moderation & audit trail)
+
+---
+
+## Phase 6 UI Redesign — BookMyShow-Style Crimson Rose Polish
+
+**Reviewed Viewports:** `360x800` & `1280x800` (Light & Dark)
+
+### Design & Visual Quality Verification
+- **Original Warm Red-Pink Accent:** Replaced Electric Indigo (`#4F46E5`) with **Crimson Rose** (`#E23758` light / `#F04D6D` dark, hover `#C92A49`; distinct from BookMyShow's `#F84464`) across CSS tokens, `HeroCarousel`, `WaitingRoomPage`, `EventDetailPage`, `AttractionDetailPage`, `VenueDetailPage`, and `DevUiPage`.
+- **Before / After Audit:** Documented in [ui-redesign-audit.md](ui-redesign-audit.md) with `before/` and `after/` Playwright screenshots at `360px` & `1280px` (light & dark).
+- **Zero Horizontal Overflow & WCAG AA Contrast:** `#FFFFFF` on `#E23758` (`4.74:1`) and `#141722` on `#F5F5F7` (`16.8:1`) meet WCAG AA contrast requirements.
+
+### Before / After Screenshots
+- `docs/screenshots/before/{home,explore,resale}-{360,1280}-{light,dark}.png`
+- `docs/screenshots/after/{home,explore,resale}-{360,1280}-{light,dark}.png`

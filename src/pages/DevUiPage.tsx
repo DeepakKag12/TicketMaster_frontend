@@ -46,7 +46,8 @@ export function DevUiPage() {
       <header className="space-y-1 border-b pb-4">
         <h1 className="font-display text-3xl font-extrabold">ShowPass UI Style Guide</h1>
         <p className="text-sm text-muted-foreground">
-          Original Electric Indigo design tokens, typography hierarchy, and accessible primitives.
+          Original Crimson Rose (#E23758) design tokens, typography hierarchy, and accessible
+          primitives.
         </p>
       </header>
 
@@ -56,7 +57,7 @@ export function DevUiPage() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
           {[
             { name: 'Navy Header', cls: 'bg-navy text-white' },
-            { name: 'Primary Indigo', cls: 'bg-primary text-primary-foreground' },
+            { name: 'Primary Crimson Rose', cls: 'bg-primary text-primary-foreground' },
             { name: 'Canvas Background', cls: 'bg-background border text-foreground' },
             { name: 'Surface Card', cls: 'bg-surface border text-foreground' },
             { name: 'Success Green', cls: 'bg-success text-white' },

@@ -65,7 +65,7 @@ export function AttractionDetailPage() {
           />
 
           <div className="min-w-0 flex-1 space-y-3">
-            <Badge className="bg-indigo-500 text-white">{attraction.primaryGenre}</Badge>
+            <Badge className="bg-primary text-primary-foreground">{attraction.primaryGenre}</Badge>
             <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
               {attraction.name}
             </h1>

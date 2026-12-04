@@ -64,7 +64,7 @@ export function HeroCarousel({ events }: HeroCarouselProps) {
         <div className="relative z-10 grid items-center gap-6 px-5 py-7 sm:px-8 sm:py-10 md:grid-cols-[1fr_auto]">
           <div className="max-w-2xl space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-indigo-500/90 text-white">
+              <Badge className="bg-primary text-primary-foreground">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 {current.category}
               </Badge>
@@ -86,13 +86,13 @@ export function HeroCarousel({ events }: HeroCarouselProps) {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-200 sm:text-sm">
               {current.nextShowtimeStart && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                  <Calendar className="h-4 w-4 text-rose-300" aria-hidden="true" />
                   {formatShowDate(current.nextShowtimeStart)}
                 </span>
               )}
               {(current.primaryVenueName || current.primaryCityName) && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-rose-300" aria-hidden="true" />
                   {[current.primaryVenueName, current.primaryCityName].filter(Boolean).join(', ')}
                 </span>
               )}
@@ -141,7 +141,7 @@ export function HeroCarousel({ events }: HeroCarouselProps) {
                   aria-label={`Show slide ${idx + 1}: ${item.title}`}
                   onClick={() => setActiveIndex(idx)}
                   className={`h-2 rounded-full transition-all duration-200 ${
-                    idx === safeIndex ? 'w-7 bg-indigo-400' : 'w-2 bg-white/35 hover:bg-white/60'
+                    idx === safeIndex ? 'w-7 bg-rose-400' : 'w-2 bg-white/35 hover:bg-white/60'
                   }`}
                 />
               ))}

@@ -133,7 +133,7 @@ export function VenueDetailPage() {
                       <span className="flex items-center gap-2 font-medium text-foreground">
                         <span
                           className="h-3 w-3 rounded-full"
-                          style={{ backgroundColor: sec.colorHex || '#4f46e5' }}
+                          style={{ backgroundColor: sec.colorHex || '#e23758' }}
                           aria-hidden="true"
                         />
                         {sec.name}

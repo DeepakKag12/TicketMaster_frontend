@@ -1,3 +1,7 @@
+import {
+  getOrCreateDeviceFingerprint,
+  getStoredQueueToken,
+} from '@/features/demand/api/demand-api';
 import { apiRequest } from '@/lib/api-client';
 import type { components } from '@/lib/api-types.generated';
 
@@ -18,14 +22,21 @@ export const seatmapApi = {
   getAvailability: (showtimeId: string) =>
     apiRequest<AvailabilitySnapshotResponse>(`/showtimes/${showtimeId}/availability`),
 
-  acquireHold: (showtimeId: string, idempotencyKey: string, body: AcquireHoldRequest) =>
-    apiRequest<HoldResponse>(`/showtimes/${showtimeId}/holds`, {
+  acquireHold: (showtimeId: string, idempotencyKey: string, body: AcquireHoldRequest) => {
+    const queueToken = getStoredQueueToken(showtimeId);
+    const headers: Record<string, string> = {
+      'Idempotency-Key': idempotencyKey,
+      'X-Device-Fingerprint': getOrCreateDeviceFingerprint(),
+    };
+    if (queueToken) {
+      headers['X-Queue-Admission-Token'] = queueToken;
+    }
+    return apiRequest<HoldResponse>(`/showtimes/${showtimeId}/holds`, {
       method: 'POST',
-      headers: {
-        'Idempotency-Key': idempotencyKey,
-      },
+      headers,
       body: JSON.stringify(body),
-    }),
+    });
+  },
 
   getHold: (holdToken: string) => apiRequest<HoldResponse>(`/holds/${holdToken}`),
 

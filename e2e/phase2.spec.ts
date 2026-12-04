@@ -34,7 +34,13 @@ test.describe('Phase 2 Seat Map, Holds & Live Sync', () => {
     await expect(slotLink).toBeVisible({ timeout: 10000 });
     await slotLink.click();
 
-    await expect(page).toHaveURL(/\/showtimes\/.+\/seats/);
+    await page.waitForURL(/\/showtimes\/.+\/(queue|seats)/, { timeout: 15000 });
+    if (page.url().includes('/queue')) {
+      await expect(page.getByTestId('dev-admit-btn')).toBeVisible({ timeout: 10000 });
+      await page.getByTestId('dev-admit-btn').click();
+    }
+
+    await expect(page).toHaveURL(/\/showtimes\/.+\/seats/, { timeout: 15000 });
     await expect(page.getByRole('img', { name: 'Interactive venue seat map' })).toBeVisible({
       timeout: 15000,
     });
@@ -57,7 +63,7 @@ test.describe('Phase 2 Seat Map, Holds & Live Sync', () => {
     });
 
     // 4. Hold seats -> countdown banner appears
-    await page.getByRole('button', { name: /Hold Seats & Continue/i }).first().click();
+    await page.getByRole('button', { name: /Hold Seats & Continue/i }).last().click();
     await expect(page.getByText(/Seats reserved for/i)).toBeVisible({ timeout: 10000 });
 
     await page.screenshot({

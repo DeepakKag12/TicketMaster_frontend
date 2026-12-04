@@ -39,3 +39,17 @@
 - [seatmap-selected-desktop.png](screenshots/seatmap-selected-desktop.png) (`1280px` selected seats in SVG map + right tray + sticky bottom bar)
 - [seatmap-hold-desktop.png](screenshots/seatmap-hold-desktop.png) (`1280px` active 10:00 hold banner + green-locked seats + confirmation toast)
 - [seatmap-mobile-360.png](screenshots/seatmap-mobile-360.png) (`360px` mobile header, quantity picker, hold banner, and sticky checkout bar with zero horizontal overflow)
+
+---
+
+## Phase 3 UI Review — Virtual Waiting Room, Pricing & Promos
+
+**Reviewed Viewports:** `1280x800` (Desktop)
+
+### Design & Visual Quality Verification
+- **Virtual Waiting Room (`WaitingRoomPage`):** Displays queue position (`#1`), estimated wait (`5s`), batch cadence (`25 every 5s`), animated progress bar, explicit "Please do not refresh or open multiple tabs" banner, STOMP live admission subscription + 4s polling fallback, and `Admit Me Now (Demo)` control.
+- **Itemized Pricing & Promo Sidebar (`PricingBreakdownPanel`):** Renders pre-hold live quote and post-hold snapshotted breakdown (`Tickets`, `High-Demand Pricing (+15%)` surge badge when triggered, `Convenience Fee (10%)`, `Venue Facility Charge`, `Order Processing Fee`, `GST (18% on Fees)`, `Promo (WELCOME10) −₹500`, and `All-in Total`), plus inline promo validation errors (`EXPIRED20`).
+
+### Visual Audit Screenshots
+- [waiting-room-desktop.png](screenshots/waiting-room-desktop.png) (`1280px` high-demand virtual waiting room card with position, ETA, progress bar, and notice)
+- [pricing-promo-desktop.png](screenshots/pricing-promo-desktop.png) (`1280px` active hold with itemized fees, GST, and `WELCOME10` −₹500 promo discount)

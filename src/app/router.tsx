@@ -14,6 +14,7 @@ import { ResalePlaceholderPage } from '@/pages/ResalePlaceholderPage';
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 import { ShowtimeSeatsPage } from '@/pages/ShowtimeSeatsPage';
 import { VenueDetailPage } from '@/pages/VenueDetailPage';
+import { WaitingRoomPage } from '@/pages/WaitingRoomPage';
 
 function RootLayout() {
   return (
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
       { path: '/venues/:slug', element: <VenueDetailPage /> },
       { path: '/favorites', element: <FavoritesPage /> },
       { path: '/account', element: <AccountPage /> },
+      { path: '/showtimes/:showtimeId/queue', element: <WaitingRoomPage /> },
       { path: '/showtimes/:showtimeId/seats', element: <ShowtimeSeatsPage /> },
       { path: '/organizer', element: <OrganizerPlaceholderPage /> },
       { path: '/admin', element: <AdminPlaceholderPage /> },

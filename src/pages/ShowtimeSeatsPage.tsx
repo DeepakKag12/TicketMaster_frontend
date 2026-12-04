@@ -8,6 +8,11 @@ import { ErrorState } from '@/components/ui/error-state';
 import { FilterChip } from '@/components/ui/filter-chip';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
+  demandApi,
+  getStoredQueueToken,
+  type PriceQuoteResponse,
+} from '@/features/demand/api/demand-api';
+import {
   seatmapApi,
   type HoldResponse,
   type SeatMapItemDto,
@@ -60,6 +65,7 @@ export function ShowtimeSeatsPage() {
   const [activeHold, setActiveHold] = useState<HoldResponse | null>(null);
   const [expiredModalOpen, setExpiredModalOpen] = useState<boolean>(false);
   const [suggestions, setSuggestions] = useState<SuggestedAlternativeDto[]>([]);
+  const [promoError, setPromoError] = useState<string | null>(null);
 
   const seatMapQuery = useQuery({
     queryKey: ['seat-map', showtimeId],
@@ -68,6 +74,35 @@ export function ShowtimeSeatsPage() {
   });
 
   const data = seatMapQuery.data;
+
+  // High-demand waiting room gate: route to queue if not yet admitted
+  useEffect(() => {
+    if (!data || !showtimeId) return;
+    if (
+      data.showtime.isHighDemand &&
+      !data.activeHold &&
+      !activeHold &&
+      !getStoredQueueToken(showtimeId)
+    ) {
+      navigate(`/showtimes/${showtimeId}/queue`, { replace: true });
+    }
+  }, [data, showtimeId, activeHold, navigate]);
+
+  const quoteQuery = useQuery<PriceQuoteResponse>({
+    queryKey: ['price-quote', showtimeId, mode, draftSeatIds.join(','), gaSectionId, gaQty],
+    queryFn: () =>
+      demandApi.quotePrice({
+        showtimeId,
+        seatIds: mode === 'MANUAL' ? draftSeatIds : undefined,
+        sectionId: mode === 'GENERAL_ADMISSION' ? gaSectionId : undefined,
+        quantity: mode === 'GENERAL_ADMISSION' ? gaQty : undefined,
+      }),
+    enabled:
+      Boolean(showtimeId) &&
+      !activeHold &&
+      ((mode === 'MANUAL' && draftSeatIds.length > 0) ||
+        (mode === 'GENERAL_ADMISSION' && Boolean(gaSectionId) && gaQty >= 1)),
+  });
   const maxLimit = data
     ? Math.min(data.showtime.ticketLimitPerOrder, data.showtime.maxSeatsPerOrder)
     : 6;
@@ -222,6 +257,13 @@ export function ShowtimeSeatsPage() {
       void queryClient.invalidateQueries({ queryKey: ['seat-map', showtimeId] });
     },
     onError: (err) => {
+      if (err instanceof ApiError && err.status === 403) {
+        const problem = err.problem as { errorCode?: string };
+        if (problem.errorCode === 'QUEUE_ADMISSION_REQUIRED') {
+          navigate(`/showtimes/${showtimeId}/queue`, { replace: true });
+          return;
+        }
+      }
       if (err instanceof ApiError && err.status === 409) {
         const problem = err.problem as {
           unavailableSeatIds?: string[];
@@ -245,6 +287,31 @@ export function ShowtimeSeatsPage() {
         title: 'Could not hold seats',
         description: err instanceof ApiError ? err.message : 'Please try again.',
       });
+    },
+  });
+
+  const applyPromoMutation = useMutation({
+    mutationFn: ({ holdToken, promoCode }: { holdToken: string; promoCode: string }) =>
+      demandApi.applyHoldPromo(holdToken, promoCode),
+    onSuccess: (updated) => {
+      setPromoError(null);
+      setActiveHold(updated);
+      pushToast({
+        variant: 'success',
+        title: `Promo ${updated.priceQuote?.promoCode ?? ''} applied!`,
+      });
+    },
+    onError: (err) => {
+      setPromoError(err instanceof ApiError ? err.message : 'Invalid promo code.');
+    },
+  });
+
+  const removePromoMutation = useMutation({
+    mutationFn: (holdToken: string) => demandApi.removeHoldPromo(holdToken),
+    onSuccess: (updated) => {
+      setPromoError(null);
+      setActiveHold(updated);
+      pushToast({ variant: 'info', title: 'Promo code removed' });
     },
   });
 
@@ -480,6 +547,21 @@ export function ShowtimeSeatsPage() {
           }}
           isHolding={holdMutation.isPending}
           onSubmitHold={handleSubmitHold}
+          priceQuote={activeHold?.priceQuote ?? quoteQuery.data ?? null}
+          quoteLoading={quoteQuery.isFetching}
+          hasActiveHold={Boolean(activeHold)}
+          promoBusy={applyPromoMutation.isPending || removePromoMutation.isPending}
+          promoError={promoError}
+          onApplyPromo={(code) => {
+            if (activeHold) {
+              applyPromoMutation.mutate({ holdToken: activeHold.holdToken, promoCode: code });
+            }
+          }}
+          onRemovePromo={() => {
+            if (activeHold) {
+              removePromoMutation.mutate(activeHold.holdToken);
+            }
+          }}
         />
       </div>
 

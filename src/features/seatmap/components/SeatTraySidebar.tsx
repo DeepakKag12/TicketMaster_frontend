@@ -3,6 +3,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { PriceQuoteResponse } from '@/features/demand/api/demand-api';
+import { PricingBreakdownPanel } from '@/features/demand/components/PricingBreakdownPanel';
 import { formatInr } from '@/lib/utils';
 import type {
   SeatMapItemDto,
@@ -34,6 +36,13 @@ interface SeatTraySidebarProps {
   onPickSuggestion: (seatId: string) => void;
   isHolding: boolean;
   onSubmitHold: () => void;
+  priceQuote?: PriceQuoteResponse | null;
+  quoteLoading?: boolean;
+  hasActiveHold?: boolean;
+  promoBusy?: boolean;
+  promoError?: string | null;
+  onApplyPromo?: (code: string) => void;
+  onRemovePromo?: () => void;
 }
 
 /**
@@ -62,6 +71,13 @@ export function SeatTraySidebar({
   onPickSuggestion,
   isHolding,
   onSubmitHold,
+  priceQuote = null,
+  quoteLoading = false,
+  hasActiveHold = false,
+  promoBusy = false,
+  promoError = null,
+  onApplyPromo,
+  onRemovePromo,
 }: SeatTraySidebarProps) {
   const gaSections = sections.filter((s) => s.kind === 'GENERAL_ADMISSION');
   const reservedTiers = Array.from(
@@ -284,7 +300,16 @@ export function SeatTraySidebar({
 
       {/* Summary & Primary CTA */}
       <div className="space-y-3 border-t pt-4">
-        {subtotal > 0 && (
+        <PricingBreakdownPanel
+          quote={priceQuote}
+          loading={quoteLoading}
+          canApplyPromo={hasActiveHold}
+          promoBusy={promoBusy}
+          promoError={promoError}
+          onApplyPromo={onApplyPromo}
+          onRemovePromo={onRemovePromo}
+        />
+        {!priceQuote && subtotal > 0 && (
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Estimated Subtotal</span>
             <span className="font-display text-lg font-extrabold text-foreground">

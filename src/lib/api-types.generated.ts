@@ -1248,7 +1248,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/waiting-room/{eventId}/join": {
+    "/showtimes/{showtimeId}/queue/join": {
         parameters: {
             query?: never;
             header?: never;
@@ -1257,20 +1257,98 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Join virtual waiting room queue for high-demand event (Phase 3) */
+        /** Join virtual waiting room queue for a high-demand showtime */
         post: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
-                    eventId: string;
+                    showtimeId: string;
                 };
                 cookie?: never;
             };
             requestBody?: never;
             responses: {
-                /** @description Queue ticket issued */
+                /** @description Current queue position or immediate admission */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QueueStatusResponse"];
+                    };
+                };
+                429: components["responses"]["ProblemResponse"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/showtimes/{showtimeId}/queue/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Poll current waiting room position, ETA, and admission token */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    showtimeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Queue status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QueueStatusResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/showtimes/{showtimeId}/queue/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Leave waiting room queue */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    showtimeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Left queue */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1278,6 +1356,85 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/showtimes/{showtimeId}/queue/dev-admit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admit next batch in dev/test mode for demo walkthroughs */
+        post: {
+            parameters: {
+                query?: {
+                    count?: number;
+                };
+                header?: never;
+                path: {
+                    showtimeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Updated queue status after batch admission */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QueueStatusResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizer/showtimes/{showtimeId}/queue-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Configure queue batch size and interval (organizer/admin) */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    showtimeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QueueConfigRequest"];
+                };
+            };
+            responses: {
+                /** @description Queue configuration saved */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1293,7 +1450,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Compute itemized subtotal, fees, GST, and promo discount (Phase 3) */
+        /** Compute itemized subtotal, dynamic surge, fees, GST, and promo discount */
         post: {
             parameters: {
                 query?: never;
@@ -1301,18 +1458,91 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PriceQuoteRequest"];
+                };
+            };
             responses: {
                 /** @description Price breakdown */
                 200: {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["PriceQuoteResponse"];
+                    };
                 };
+                422: components["responses"]["ProblemResponse"];
+                429: components["responses"]["ProblemResponse"];
             };
         };
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/holds/{holdToken}/promo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Apply a promo code to an active hold */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    holdToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ApplyPromoRequest"];
+                };
+            };
+            responses: {
+                /** @description Updated hold with promo applied */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HoldResponse"];
+                    };
+                };
+                422: components["responses"]["ProblemResponse"];
+            };
+        };
+        /** Remove applied promo code from an active hold */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    holdToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Updated hold with promo removed */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HoldResponse"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -1939,6 +2169,7 @@ export interface components {
             status: string;
             ticketLimitPerOrder: number;
             maxSeatsPerOrder: number;
+            isHighDemand?: boolean;
             siblingShowtimes?: components["schemas"]["ShowtimeSlotDto"][];
         };
         HoldResponse: {
@@ -1956,6 +2187,7 @@ export interface components {
             /** Format: int64 */
             subtotalMinorUnits: number;
             currency: string;
+            priceQuote?: components["schemas"]["PriceQuoteResponse"];
             items: components["schemas"]["HeldItemDto"][];
         };
         HeldItemDto: {
@@ -2025,6 +2257,74 @@ export interface components {
         SeatConflictProblemDetail: components["schemas"]["ProblemDetail"] & {
             unavailableSeatIds?: string[];
             suggestedAlternatives?: components["schemas"]["SuggestedAlternativeDto"][];
+        };
+        /** @enum {string} */
+        QueueStatus: "NONE" | "QUEUED" | "ADMITTED";
+        QueueStatusResponse: {
+            /** Format: uuid */
+            showtimeId: string;
+            status: components["schemas"]["QueueStatus"];
+            /** Format: int64 */
+            position: number;
+            /** Format: int64 */
+            totalWaiting: number;
+            /** Format: int64 */
+            estimatedWaitSeconds: number;
+            admissionToken?: string | null;
+            /** Format: date-time */
+            admissionExpiresAt?: string | null;
+            batchSize: number;
+            intervalSeconds: number;
+            highDemand: boolean;
+        };
+        QueueConfigRequest: {
+            batchSize: number;
+            intervalSeconds: number;
+        };
+        PriceQuoteRequest: {
+            /** Format: uuid */
+            showtimeId: string;
+            holdToken?: string | null;
+            seatIds?: string[];
+            /** Format: uuid */
+            sectionId?: string | null;
+            quantity?: number | null;
+            promoCode?: string | null;
+        };
+        ApplyPromoRequest: {
+            promoCode: string;
+        };
+        PriceQuoteLineDto: {
+            code: string;
+            label: string;
+            /** @enum {string} */
+            kind: "TICKETS" | "SURGE" | "FEE" | "TAX" | "DISCOUNT";
+            /** Format: int64 */
+            amountMinorUnits: number;
+        };
+        PriceQuoteResponse: {
+            currency: string;
+            ticketCount: number;
+            /** Format: int64 */
+            baseSubtotalMinorUnits: number;
+            /** Format: int64 */
+            dynamicAdjustmentMinorUnits: number;
+            /** Format: int64 */
+            adjustedSubtotalMinorUnits: number;
+            /** Format: int64 */
+            discountMinorUnits: number;
+            promoCode?: string | null;
+            promoDescription?: string | null;
+            /** Format: int64 */
+            totalFeesMinorUnits: number;
+            /** Format: int64 */
+            taxMinorUnits: number;
+            /** Format: int64 */
+            grandTotalMinorUnits: number;
+            surgeApplied: boolean;
+            /** Format: double */
+            surgeMultiplier: number;
+            lines: components["schemas"]["PriceQuoteLineDto"][];
         };
     };
     responses: {

@@ -12,7 +12,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OrganizerPlaceholderPage } from '@/pages/OrganizerPlaceholderPage';
 import { ResalePlaceholderPage } from '@/pages/ResalePlaceholderPage';
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
-import { ShowtimeSeatsPlaceholderPage } from '@/pages/ShowtimeSeatsPlaceholderPage';
+import { ShowtimeSeatsPage } from '@/pages/ShowtimeSeatsPage';
 import { VenueDetailPage } from '@/pages/VenueDetailPage';
 
 function RootLayout() {
@@ -34,7 +34,7 @@ const router = createBrowserRouter([
       { path: '/venues/:slug', element: <VenueDetailPage /> },
       { path: '/favorites', element: <FavoritesPage /> },
       { path: '/account', element: <AccountPage /> },
-      { path: '/showtimes/:showtimeId/seats', element: <ShowtimeSeatsPlaceholderPage /> },
+      { path: '/showtimes/:showtimeId/seats', element: <ShowtimeSeatsPage /> },
       { path: '/organizer', element: <OrganizerPlaceholderPage /> },
       { path: '/admin', element: <AdminPlaceholderPage /> },
       { path: '/resale', element: <ResalePlaceholderPage /> },

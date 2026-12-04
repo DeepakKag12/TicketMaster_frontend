@@ -1054,14 +1054,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/showtimes/{showtimeId}/seats": {
+    "/showtimes/{showtimeId}/seat-map": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Fetch seat map layout and live availability (Phase 2) */
+        /** Fetch showtime venue layout, ordered sections, seat statuses, and active caller hold */
         get: {
             parameters: {
                 query?: never;
@@ -1073,13 +1073,16 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Seat map payload */
+                /** @description Seat map layout and live status */
                 200: {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["SeatMapResponse"];
+                    };
                 };
+                404: components["responses"]["ProblemResponse"];
             };
         };
         put?: never;
@@ -1090,7 +1093,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/holds": {
+    "/showtimes/{showtimeId}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compact versioned availability snapshot for WebSocket delta resync and polling fallback */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    showtimeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Availability snapshot with monotonic showtime version */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AvailabilitySnapshotResponse"];
+                    };
+                };
+                404: components["responses"]["ProblemResponse"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/showtimes/{showtimeId}/holds": {
         parameters: {
             query?: never;
             header?: never;
@@ -1099,7 +1141,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Lock seats or GA tickets with TTL (Phase 2) */
+        /** Acquire an atomic TTL hold on manual seats, best-available seats, or GA section tickets */
         post: {
             parameters: {
                 query?: never;
@@ -1107,22 +1149,100 @@ export interface paths {
                     /** @description Unique client key preventing duplicate inventory holds or payments */
                     "Idempotency-Key": components["parameters"]["IdempotencyKey"];
                 };
-                path?: never;
+                path: {
+                    showtimeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AcquireHoldRequest"];
+                };
+            };
+            responses: {
+                /** @description Hold created with expiry countdown */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HoldResponse"];
+                    };
+                };
+                /** @description One or more requested seats/GA spots were taken; includes conflicting IDs and nearby suggestions */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["SeatConflictProblemDetail"];
+                    };
+                };
+                422: components["responses"]["ProblemResponse"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/holds/{holdToken}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect an active hold owned by the caller (survives page refresh) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    holdToken: string;
+                };
                 cookie?: never;
             };
             requestBody?: never;
             responses: {
-                /** @description Hold created */
-                201: {
+                /** @description Active hold summary */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HoldResponse"];
+                    };
+                };
+                404: components["responses"]["ProblemResponse"];
+                410: components["responses"]["ProblemResponse"];
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Explicitly release an active hold owned by the caller */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    holdToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Hold released */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content?: never;
                 };
-                409: components["responses"]["ProblemResponse"];
+                404: components["responses"]["ProblemResponse"];
             };
         };
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1762,6 +1882,149 @@ export interface components {
         };
         FavoritesResponse: {
             items: components["schemas"]["FavoriteEntryDto"][];
+        };
+        /** @enum {string} */
+        SeatSelectionMode: "MANUAL" | "BEST_AVAILABLE" | "GENERAL_ADMISSION";
+        /** @enum {string} */
+        SeatStatusView: "AVAILABLE" | "LOCKED" | "MINE_LOCKED" | "BOOKED" | "BLOCKED";
+        /** @enum {string} */
+        HoldStatus: "ACTIVE" | "RELEASED" | "EXPIRED" | "CONVERTED";
+        SeatMapSectionDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            tierType: string;
+            /** @enum {string} */
+            kind: "RESERVED" | "GENERAL_ADMISSION";
+            /** Format: int64 */
+            basePriceMinorUnits: number;
+            currency: string;
+            colorHex: string;
+            displayOrder: number;
+            gaCapacity?: number | null;
+            gaRemaining?: number | null;
+            availableCount: number;
+        };
+        SeatMapItemDto: {
+            /** Format: uuid */
+            showSeatId: string;
+            /** Format: uuid */
+            seatId: string;
+            /** Format: uuid */
+            sectionId: string;
+            rowLabel: string;
+            seatNumber: string;
+            /** @enum {string} */
+            seatType: "REGULAR" | "AISLE" | "WHEELCHAIR" | "VIP";
+            gridX: number;
+            gridY: number;
+            /** Format: int64 */
+            priceMinorUnits: number;
+            status: components["schemas"]["SeatStatusView"];
+        };
+        SeatMapShowtimeSummaryDto: {
+            /** Format: uuid */
+            showtimeId: string;
+            /** Format: uuid */
+            eventId: string;
+            eventTitle: string;
+            eventSlug: string;
+            venueName: string;
+            cityName: string;
+            timezone: string;
+            /** Format: date-time */
+            startTime: string;
+            /** Format: date-time */
+            endTime: string;
+            status: string;
+            ticketLimitPerOrder: number;
+            maxSeatsPerOrder: number;
+            siblingShowtimes?: components["schemas"]["ShowtimeSlotDto"][];
+        };
+        HoldResponse: {
+            holdToken: string;
+            /** Format: uuid */
+            showtimeId: string;
+            /** Format: uuid */
+            eventId: string;
+            status: components["schemas"]["HoldStatus"];
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: int64 */
+            remainingSeconds: number;
+            splitWarning: boolean;
+            /** Format: int64 */
+            subtotalMinorUnits: number;
+            currency: string;
+            items: components["schemas"]["HeldItemDto"][];
+        };
+        HeldItemDto: {
+            /** Format: uuid */
+            showSeatId?: string | null;
+            /** Format: uuid */
+            seatId?: string | null;
+            /** Format: uuid */
+            sectionId: string;
+            sectionName: string;
+            rowLabel?: string | null;
+            seatNumber?: string | null;
+            quantity: number;
+            /** Format: int64 */
+            unitPriceMinorUnits: number;
+            currency: string;
+        };
+        SeatMapResponse: {
+            showtime: components["schemas"]["SeatMapShowtimeSummaryDto"];
+            /** Format: int64 */
+            availabilityVersion: number;
+            activeHold?: components["schemas"]["HoldResponse"];
+            sections: components["schemas"]["SeatMapSectionDto"][];
+            seats: components["schemas"]["SeatMapItemDto"][];
+        };
+        AvailabilitySeatStatusDto: {
+            /** Format: uuid */
+            showSeatId: string;
+            /** Format: uuid */
+            seatId: string;
+            status: components["schemas"]["SeatStatusView"];
+        };
+        AvailabilityGaDto: {
+            /** Format: uuid */
+            sectionId: string;
+            remaining: number;
+        };
+        AvailabilitySnapshotResponse: {
+            /** Format: uuid */
+            showtimeId: string;
+            /** Format: int64 */
+            availabilityVersion: number;
+            seats: components["schemas"]["AvailabilitySeatStatusDto"][];
+            gaSections: components["schemas"]["AvailabilityGaDto"][];
+        };
+        AcquireHoldRequest: {
+            mode: components["schemas"]["SeatSelectionMode"];
+            seatIds?: string[];
+            /** Format: uuid */
+            sectionId?: string | null;
+            quantity?: number | null;
+            tierType?: string | null;
+            accessibleOnly?: boolean;
+            allowSplit?: boolean;
+        };
+        SuggestedAlternativeDto: {
+            /** Format: uuid */
+            seatId: string;
+            /** Format: uuid */
+            sectionId: string;
+            sectionName: string;
+            rowLabel: string;
+            seatNumber: string;
+            /** Format: int64 */
+            priceMinorUnits: number;
+        };
+        SeatConflictProblemDetail: components["schemas"]["ProblemDetail"] & {
+            unavailableSeatIds?: string[];
+            suggestedAlternatives?: components["schemas"]["SuggestedAlternativeDto"][];
         };
     };
     responses: {

@@ -22,3 +22,20 @@
 - [explore-tablet-768.png](screenshots/explore-tablet-768.png) (`768px` tablet filtered catalog & chips)
 - [event-detail-desktop.png](screenshots/event-detail-desktop.png) (`1280px` blurred hero, status banner, ticket limit notice, date pills, and map)
 - [dev-ui.png](screenshots/dev-ui.png) (`/dev/ui` design system tokens & component workbench)
+
+---
+
+## Phase 2 UI Review — Interactive Seat Map, Holds & Live Sync
+
+**Reviewed Viewports:** `360x800` (Mobile) and `1280x800` (Desktop)
+
+### Design & Visual Quality Verification
+- **Interactive SVG Seat Map (`SeatCanvasSvg`):** Crisp curved stage indicator, distinct price-level section outlines, aisle gap (`gridX=7`), accessible wheelchair icons, hover tooltip (`Pavilion VIP • Row A, Seat 9 • ₹8,999`), zoom/pan controls (`-`, `100%`, `+`, reset), and section-level virtualization for venues exceeding `1,200` seats.
+- **Hold Countdown & Persistence:** `HoldCountdownBanner` displays live `10:00` countdown with summary (`Pavilion VIP (A-5), Pavilion VIP (A-9) • Subtotal ₹17,998`) and `Release Seats` CTA, surviving full page reload cleanly.
+- **Seat Tray & Sticky Mobile Bar:** Right-hand `SeatTraySidebar` offers `Seat Map`, `Best Seats`, and `GA Zones` tabs, quantity selector (`1–4`), itemized removal, and tabular subtotal; sticky bottom bar keeps primary CTA reachable on both `1280px` and `360px` without horizontal overflow.
+- **Live Sync Indicator:** Header `Live Sync` badge confirms STOMP `/ws` connection with 5s polling fallback.
+
+### Visual Audit Screenshots
+- [seatmap-selected-desktop.png](screenshots/seatmap-selected-desktop.png) (`1280px` selected seats in SVG map + right tray + sticky bottom bar)
+- [seatmap-hold-desktop.png](screenshots/seatmap-hold-desktop.png) (`1280px` active 10:00 hold banner + green-locked seats + confirmation toast)
+- [seatmap-mobile-360.png](screenshots/seatmap-mobile-360.png) (`360px` mobile header, quantity picker, hold banner, and sticky checkout bar with zero horizontal overflow)

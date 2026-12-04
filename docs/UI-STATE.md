@@ -53,3 +53,19 @@
 ### Visual Audit Screenshots
 - [waiting-room-desktop.png](screenshots/waiting-room-desktop.png) (`1280px` high-demand virtual waiting room card with position, ETA, progress bar, and notice)
 - [pricing-promo-desktop.png](screenshots/pricing-promo-desktop.png) (`1280px` active hold with itemized fees, GST, and `WELCOME10` −₹500 promo discount)
+
+---
+
+## Phase 4 UI Review — Checkout, Payments, Rotating QR Tickets, Refunds, Transfer & Resale
+
+**Reviewed Viewports:** `1280x800` (Desktop)
+
+### Design & Visual Quality Verification
+- **Checkout (`CheckoutPage`):** Displays itemized order summary (`PricingBreakdownPanel`), active hold countdown banner, attendee contact form, double-submit-safe `Idempotency-Key` payment flow (`Pay Now`), and retryable failure handling (`card_declined`).
+- **Order Confirmation (`OrderConfirmationPage`):** Shows confirmed order number, itemized paid total, ticket cards, PDF pass download, and direct link to `/tickets`.
+- **My Tickets & Rotating QR (`MyTicketsPage`, `RotatingQrModal`):** Displays active/transferred/resold/cancelled tickets, 30-second HMAC-TOTP rotating QR code (`qrcode.react`) with live `TTL` countdown (`4s`/`30s` window), PDF ticket download, self-service refund eligibility, email transfer initiation, and capped resale listing (`<= 115%` face value).
+- **Transfer & Resale (`TransferAcceptPage`, `ResaleMarketplacePage`):** Supports tokenized transfer claim/decline and browsing/purchasing capped fan-to-fan resale listings.
+
+### Visual Audit Screenshots
+- [checkout-desktop.png](screenshots/checkout-desktop.png) (`1280px` checkout route after `Proceed to Checkout`)
+- [my-tickets-qr-desktop.png](screenshots/my-tickets-qr-desktop.png) (`1280px` My Tickets rotating QR modal showing live HMAC-TOTP QR payload and countdown)

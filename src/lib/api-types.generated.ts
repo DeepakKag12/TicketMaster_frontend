@@ -1555,9 +1555,29 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** List orders owned by the caller */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Orders list */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderSummaryResponse"][];
+                    };
+                };
+            };
+        };
         put?: never;
-        /** Create checkout order from active hold (Phase 4) */
+        /** Create checkout order and payment intent from active hold */
         post: {
             parameters: {
                 query?: never;
@@ -1568,10 +1588,170 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateOrderRequest"];
+                };
+            };
             responses: {
                 /** @description Order created */
                 201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get full order receipt and issued tickets */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    orderId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Order detail */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/orders/{orderId}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm mock or client-side payment for a pending order */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    orderId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PayOrderRequest"];
+                };
+            };
+            responses: {
+                /** @description Updated order after payment attempt */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderResponse"];
+                    };
+                };
+                402: components["responses"]["ProblemResponse"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/orders/{orderId}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request policy-evaluated refund for a confirmed order */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    orderId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Refunded order */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderResponse"];
+                    };
+                };
+                422: components["responses"]["ProblemResponse"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/webhooks/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Payment gateway webhook endpoint (Stripe / Mock) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Webhook processed */
+                200: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1592,7 +1772,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List user wallet tickets (Phase 4) */
+        /** List user wallet tickets */
         get: {
             parameters: {
                 query?: never;
@@ -1607,13 +1787,207 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["TicketResponse"][];
+                    };
                 };
             };
         };
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tickets/{ticketId}/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Generate short-lived rotating SafeTix-style QR payload */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    ticketId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Rotating QR token */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TicketQrResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tickets/{ticketId}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download PDF ticket pass */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    ticketId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description PDF pass binary */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/pdf": string;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tickets/{ticketId}/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Initiate verified ticket transfer to recipient email */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    ticketId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["InitiateTransferRequest"];
+                };
+            };
+            responses: {
+                /** @description Transfer invite created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TicketTransferResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transfers/{transferToken}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a pending ticket transfer */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    transferToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Transferred ticket */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TicketResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transfers/{transferId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel a pending outgoing ticket transfer */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    transferId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Transfer cancelled */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -1626,10 +2000,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Browse verified fan resale listings (Phase 4) */
+        /** Browse active verified fan resale listings */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    eventId?: string;
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -1641,16 +2017,159 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
+                    content: {
+                        "application/json": components["schemas"]["ResaleListingResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** List an active ticket for capped fan-to-fan resale */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateResaleListingRequest"];
+                };
+            };
+            responses: {
+                /** @description Resale listing created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResaleListingResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/resale/listings/{listingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delist an active resale listing */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    listingId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Listing cancelled */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
                     content?: never;
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/resale/listings/{listingId}/purchase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Atomically purchase a resale ticket listing */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description Unique client key preventing duplicate inventory holds or payments */
+                    "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    listingId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Purchased ticket */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TicketResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizer/events/{eventId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Transition event status (ON_SALE, POSTPONED, RESCHEDULED, CANCELLED) */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateEventStatusRequest"];
+                };
+            };
+            responses: {
+                /** @description Event status updated and cancellation refund job enqueued if applicable */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         trace?: never;
     };
     "/organizer/events": {
@@ -2325,6 +2844,189 @@ export interface components {
             /** Format: double */
             surgeMultiplier: number;
             lines: components["schemas"]["PriceQuoteLineDto"][];
+        };
+        /** @enum {string} */
+        OrderStatus: "CREATED" | "PAYMENT_PENDING" | "CONFIRMED" | "FAILED" | "CANCELLED" | "REFUNDED" | "PARTIALLY_REFUNDED";
+        /** @enum {string} */
+        TicketStatus: "ACTIVE" | "USED" | "TRANSFER_PENDING" | "TRANSFERRED" | "RESALE_LISTED" | "CANCELLED" | "REFUNDED";
+        CreateOrderRequest: {
+            holdToken: string;
+            /** Format: email */
+            contactEmail: string;
+            contactPhone: string;
+            acceptTerms: boolean;
+        };
+        PayOrderRequest: {
+            /** @default MOCK_CARD */
+            paymentMethod: string;
+            /**
+             * @default SUCCEEDED
+             * @enum {string}
+             */
+            simulatedOutcome: "SUCCEEDED" | "FAILED";
+        };
+        OrderItemDto: {
+            /** Format: uuid */
+            id: string;
+            sectionName: string;
+            rowLabel?: string | null;
+            seatNumber?: string | null;
+            quantity: number;
+            /** Format: int64 */
+            unitPriceMinorUnits: number;
+            currency: string;
+        };
+        OrderSummaryResponse: {
+            /** Format: uuid */
+            id: string;
+            orderNumber: string;
+            status: components["schemas"]["OrderStatus"];
+            currency: string;
+            /** Format: int64 */
+            grandTotalMinorUnits: number;
+            eventTitle: string;
+            venueName: string;
+            /** Format: date-time */
+            showtimeStart: string;
+            itemCount: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        OrderResponse: {
+            /** Format: uuid */
+            id: string;
+            orderNumber: string;
+            status: components["schemas"]["OrderStatus"];
+            /** Format: uuid */
+            showtimeId: string;
+            /** Format: uuid */
+            eventId: string;
+            eventTitle: string;
+            venueName: string;
+            /** Format: date-time */
+            showtimeStart: string;
+            currency: string;
+            /** Format: int64 */
+            baseSubtotalMinorUnits: number;
+            /** Format: int64 */
+            dynamicAdjustmentMinorUnits: number;
+            /** Format: int64 */
+            feesMinorUnits: number;
+            /** Format: int64 */
+            taxMinorUnits: number;
+            /** Format: int64 */
+            discountMinorUnits: number;
+            promoCode?: string | null;
+            /** Format: int64 */
+            grandTotalMinorUnits: number;
+            contactEmail: string;
+            contactPhone: string;
+            paymentIntentId?: string | null;
+            paymentClientSecret?: string | null;
+            paymentStatus: string;
+            /** Format: int64 */
+            refundedAmountMinorUnits?: number;
+            /** Format: date-time */
+            createdAt: string;
+            items: components["schemas"]["OrderItemDto"][];
+            tickets: components["schemas"]["TicketResponse"][];
+        };
+        TicketResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            orderId: string;
+            ticketCode: string;
+            status: components["schemas"]["TicketStatus"];
+            /** Format: uuid */
+            showtimeId: string;
+            /** Format: uuid */
+            eventId: string;
+            eventTitle: string;
+            eventSlug: string;
+            eventStatus: string;
+            venueName: string;
+            cityName: string;
+            /** Format: date-time */
+            showtimeStart: string;
+            sectionName: string;
+            rowLabel?: string | null;
+            seatNumber?: string | null;
+            quantity: number;
+            /** Format: int64 */
+            faceValueMinorUnits: number;
+            currency: string;
+            isUpcoming: boolean;
+            /** Format: uuid */
+            pendingTransferId?: string | null;
+            pendingTransferToken?: string | null;
+            /** Format: uuid */
+            activeResaleListingId?: string | null;
+        };
+        TicketQrResponse: {
+            /** Format: uuid */
+            ticketId: string;
+            ticketCode: string;
+            qrPayload: string;
+            /** Format: int64 */
+            window: number;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: int64 */
+            ttlSeconds: number;
+        };
+        InitiateTransferRequest: {
+            /** Format: email */
+            recipientEmail: string;
+        };
+        TicketTransferResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            ticketId: string;
+            toEmail: string;
+            transferToken: string;
+            status: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        CreateResaleListingRequest: {
+            /** Format: uuid */
+            ticketId: string;
+            /** Format: int64 */
+            askingPriceMinorUnits: number;
+        };
+        ResaleListingResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            ticketId: string;
+            /** Format: uuid */
+            eventId: string;
+            eventTitle: string;
+            venueName: string;
+            /** Format: date-time */
+            showtimeStart: string;
+            sectionName: string;
+            rowLabel?: string | null;
+            seatNumber?: string | null;
+            /** Format: int64 */
+            originalFaceValueMinorUnits: number;
+            /** Format: int64 */
+            askingPriceMinorUnits: number;
+            /** Format: int64 */
+            platformFeeMinorUnits: number;
+            /** Format: int64 */
+            buyerTotalMinorUnits: number;
+            currency: string;
+            status: string;
+            sellerName: string;
+            isMine: boolean;
+        };
+        UpdateEventStatusRequest: {
+            /** @enum {string} */
+            status: "ON_SALE" | "POSTPONED" | "RESCHEDULED" | "CANCELLED";
+            reason?: string | null;
         };
     };
     responses: {

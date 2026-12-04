@@ -592,13 +592,7 @@ export function ShowtimeSeatsPage() {
                   <Button
                     type="button"
                     size="sm"
-                    onClick={() =>
-                      pushToast({
-                        variant: 'info',
-                        title: 'Checkout arrives in Phase 4',
-                        description: `Hold token ${activeHold.holdToken} is active and protected in PostgreSQL.`,
-                      })
-                    }
+                    onClick={() => navigate(`/checkout/${activeHold.holdToken}`)}
                   >
                     <Ticket className="h-4 w-4" aria-hidden="true" />
                     Proceed to Checkout

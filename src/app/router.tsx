@@ -3,16 +3,20 @@ import { AppShell } from '@/components/layout/AppShell';
 import { AccountPage } from '@/pages/AccountPage';
 import { AdminPlaceholderPage } from '@/pages/AdminPlaceholderPage';
 import { AttractionDetailPage } from '@/pages/AttractionDetailPage';
+import { CheckoutPage } from '@/pages/CheckoutPage';
 import { DevUiPage } from '@/pages/DevUiPage';
 import { EventDetailPage } from '@/pages/EventDetailPage';
 import { ExplorePage } from '@/pages/ExplorePage';
 import { FavoritesPage } from '@/pages/FavoritesPage';
 import { HomePage } from '@/pages/HomePage';
+import { MyTicketsPage } from '@/pages/MyTicketsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { OrderConfirmationPage } from '@/pages/OrderConfirmationPage';
 import { OrganizerPlaceholderPage } from '@/pages/OrganizerPlaceholderPage';
-import { ResalePlaceholderPage } from '@/pages/ResalePlaceholderPage';
+import { ResaleMarketplacePage } from '@/pages/ResaleMarketplacePage';
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 import { ShowtimeSeatsPage } from '@/pages/ShowtimeSeatsPage';
+import { TransferAcceptPage } from '@/pages/TransferAcceptPage';
 import { VenueDetailPage } from '@/pages/VenueDetailPage';
 import { WaitingRoomPage } from '@/pages/WaitingRoomPage';
 
@@ -37,9 +41,13 @@ const router = createBrowserRouter([
       { path: '/account', element: <AccountPage /> },
       { path: '/showtimes/:showtimeId/queue', element: <WaitingRoomPage /> },
       { path: '/showtimes/:showtimeId/seats', element: <ShowtimeSeatsPage /> },
+      { path: '/checkout/:holdToken', element: <CheckoutPage /> },
+      { path: '/orders/:orderId/confirmation', element: <OrderConfirmationPage /> },
+      { path: '/my-tickets', element: <MyTicketsPage /> },
+      { path: '/transfers/:token', element: <TransferAcceptPage /> },
       { path: '/organizer', element: <OrganizerPlaceholderPage /> },
       { path: '/admin', element: <AdminPlaceholderPage /> },
-      { path: '/resale', element: <ResalePlaceholderPage /> },
+      { path: '/resale', element: <ResaleMarketplacePage /> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
       { path: '/dev/ui', element: <DevUiPage /> },
       { path: '*', element: <NotFoundPage /> },

@@ -4,3 +4,4 @@
 
 | Component | Source / Library | URL | License | Notes |
 | :--- | :--- | :--- | :--- | :--- |
+| `Button` | shadcn/ui + `@radix-ui/react-slot` | https://ui.shadcn.com/docs/components/button | MIT | Restyled to ShowPass `--accent-primary` Electric Indigo token with `isLoading` spinner support and `Loader2` icon. |

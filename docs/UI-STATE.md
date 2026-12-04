@@ -69,3 +69,19 @@
 ### Visual Audit Screenshots
 - [checkout-desktop.png](screenshots/checkout-desktop.png) (`1280px` checkout route after `Proceed to Checkout`)
 - [my-tickets-qr-desktop.png](screenshots/my-tickets-qr-desktop.png) (`1280px` My Tickets rotating QR modal showing live HMAC-TOTP QR payload and countdown)
+
+---
+
+## Phase 5 UI Review — Organizer Studio, Gate Scanner PWA & Admin Console
+
+**Reviewed Viewports:** `1280x800` (Desktop)
+
+### Design & Visual Quality Verification
+- **Organizer Studio (`/organizer`):** Role-gated for `ORGANIZER`/`ADMIN`, displaying KPI metrics (`Tickets Sold`, `Gross Revenue`, `Active Holds`, `Checked In`), `Recharts` section sales bar chart, showtime scheduling, CSV report export, presale stage creation, and gate scanner staff assignment.
+- **Gate Scanner PWA (`/scanner`):** Role-gated for `SCANNER`/`ORGANIZER`/`ADMIN`, supporting online rotating QR (`SP1.<ticketId>.<window>.<sig>`) and manual ticket-code verification, color-coded entry status cards (`VALID`, `ALREADY_USED`, `INVALID`/`EXPIRED`/`CANCELLED`), offline IndexedDB manifest prefetch, and queued offline scan reconciliation.
+- **Admin Console (`/admin`):** Role-gated for `ADMIN`, displaying platform KPIs (`Users / Organizers`, `Total Events`, `Confirmed GMV`, `Audit Events`), organizer approval/suspension, event moderation, and filterable immutable audit logs.
+
+### Visual Audit Screenshots
+- [organizer-desktop.png](screenshots/organizer-desktop.png) (`1280px` Organizer Studio KPIs & Recharts section analytics)
+- [scanner-desktop.png](screenshots/scanner-desktop.png) (`1280px` Gate Scanner PWA online/offline mode & manifest controls)
+- [admin-desktop.png](screenshots/admin-desktop.png) (`1280px` Admin Console overview, organizer moderation & audit trail)

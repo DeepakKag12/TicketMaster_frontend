@@ -1,7 +1,7 @@
 import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { AccountPage } from '@/pages/AccountPage';
-import { AdminPlaceholderPage } from '@/pages/AdminPlaceholderPage';
+import { AdminPage } from '@/pages/AdminPage';
 import { AttractionDetailPage } from '@/pages/AttractionDetailPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
 import { DevUiPage } from '@/pages/DevUiPage';
@@ -12,9 +12,10 @@ import { HomePage } from '@/pages/HomePage';
 import { MyTicketsPage } from '@/pages/MyTicketsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OrderConfirmationPage } from '@/pages/OrderConfirmationPage';
-import { OrganizerPlaceholderPage } from '@/pages/OrganizerPlaceholderPage';
+import { OrganizerPage } from '@/pages/OrganizerPage';
 import { ResaleMarketplacePage } from '@/pages/ResaleMarketplacePage';
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
+import { ScannerPage } from '@/pages/ScannerPage';
 import { ShowtimeSeatsPage } from '@/pages/ShowtimeSeatsPage';
 import { TransferAcceptPage } from '@/pages/TransferAcceptPage';
 import { VenueDetailPage } from '@/pages/VenueDetailPage';
@@ -45,8 +46,9 @@ const router = createBrowserRouter([
       { path: '/orders/:orderId/confirmation', element: <OrderConfirmationPage /> },
       { path: '/my-tickets', element: <MyTicketsPage /> },
       { path: '/transfers/:token', element: <TransferAcceptPage /> },
-      { path: '/organizer', element: <OrganizerPlaceholderPage /> },
-      { path: '/admin', element: <AdminPlaceholderPage /> },
+      { path: '/organizer', element: <OrganizerPage /> },
+      { path: '/scanner', element: <ScannerPage /> },
+      { path: '/admin', element: <AdminPage /> },
       { path: '/resale', element: <ResaleMarketplacePage /> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
       { path: '/dev/ui', element: <DevUiPage /> },

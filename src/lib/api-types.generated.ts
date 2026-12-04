@@ -2323,7 +2323,7 @@ export interface components {
             };
         };
         /** @enum {string} */
-        UserRole: "USER" | "ORGANIZER" | "ADMIN";
+        UserRole: "USER" | "ORGANIZER" | "SCANNER" | "ADMIN";
         RegisterRequest: {
             fullName: string;
             /** Format: email */

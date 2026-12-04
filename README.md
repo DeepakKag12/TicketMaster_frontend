@@ -11,8 +11,9 @@ npm run dev
 ```
 
 - **App URL:** `http://localhost:5173`
+- **Organizer Studio / Gate Scanner PWA / Admin Console:** `/organizer`, `/scanner`, `/admin`
 - **UI Style Guide Workbench:** `http://localhost:5173/dev/ui`
-- **Demo Accounts:** Use the one-click **Demo Accounts Quick-Fill** buttons inside the Sign-In modal (`user@showpass.dev`, `organizer@showpass.dev`, `admin@showpass.dev` with `Demo@12345`).
+- **Demo Accounts:** Use the **Demo Accounts Quick-Fill** buttons inside the Sign-In modal (`user@showpass.dev`, `organizer@showpass.dev`, `scanner@showpass.dev`, `admin@showpass.dev`).
 
 ## Scripts
 

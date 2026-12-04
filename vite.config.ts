@@ -12,5 +12,23 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-query': ['@tanstack/react-query', 'zustand', 'zod'],
+          'vendor-map': ['leaflet'],
+          'vendor-ui': ['lucide-react', '@radix-ui/react-tabs', '@radix-ui/react-tooltip'],
+        },
+      },
+    },
   },
 });

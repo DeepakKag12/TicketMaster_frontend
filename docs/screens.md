@@ -1,3 +1,20 @@
 # ShowPass Screens & Routes
 
-> Route map, layouts, states (loading, empty, error, success), and responsive behavior.
+> Complete Phase 1 route map, access guards, data hooks, states (loading, empty, error, success), and responsive behavior.
+
+| Route | Screen | Access | Primary Data Hook(s) | Key States & Layout |
+| :--- | :--- | :--- | :--- | :--- |
+| `/` | `HomePage` | Public | `useHomeFeed`, `useCities`, `useFavoriteIds` | City personalization strip, `HeroCarousel`, 6 `CategoryTiles`, horizontal BookMyShow-style `SectionCarousel` shelves, popular India cities selector. Loading skeleton, error retry, saved heart toggle (auth prompt when signed out). |
+| `/explore` | `ExplorePage` | Public | `useInfiniteEvents`, `catalogApi.searchAttractions`, `catalogApi.searchVenues`, `useCities` | URL-synced `?q=&city=&category=&language=&genre=&dateFrom=&dateTo=&minPrice=&maxPrice=&sort=&tab=`. Tabs: Events \| Artists & Teams \| Venues. Quick date chips (`Today`, `Tomorrow`, `This Weekend`, `Next 30 Days`), sticky desktop `FilterSidebar`, mobile `MobileFilterSheet`, removable active chips, cursor pagination `"Load More Events"`, helpful empty state + category shortcuts. |
+| `/events/:slug` | `EventDetailPage` | Public | `useEventDetail`, `useFavoriteIds`, `useToggleFavorite` | Blurred poster/banner hero, `StatusBanner` (with live countdown when `OFF_SALE`), ticket-limit notice, `DatePill` showtime filter strip, venue-grouped time slots (`AVAILABLE` emerald, `FILLING_FAST` amber, `SOLD_OUT` muted disabled) linking to `/showtimes/:showtimeId/seats`, lineup links, info/`pleaseNote`/accessibility cards, OpenStreetMap `VenueMap`, related events carousel, Open Graph `<meta>` tags. |
+| `/attractions/:slug` | `AttractionDetailPage` | Public | `useAttractionDetail`, `useToggleFavorite` | Hero backdrop, circular avatar, bio, social external links, persistent Follow toggle + follower counter, upcoming tour dates grid. |
+| `/venues/:slug` | `VenueDetailPage` | Public | `useVenueDetail`, `useToggleFavorite` | Venue address & capacity badge, Follow Venue toggle + count, OpenStreetMap `VenueMap`, parking/accessibility details, seating tiers & capacities list, upcoming events grid. |
+| `/favorites` | `FavoritesPage` | `ProtectedRoute` (Any signed-in user) | `useFavorites`, `useToggleFavorite` | Filter tabs (`All`, `Events`, `Artists`, `Venues`), saved entries with thumbnail + deep links + instant remove action, empty state CTA. |
+| `/account` | `AccountPage` | `ProtectedRoute` (Any signed-in user) | `useAuthStore`, `useAuthActions`, `useCities`, `useThemeStore` | Profile editor (`fullName`, `phone`, `savedCityId`), Theme selector (`System`, `Light`, `Dark`), quick role links, `"Sign Out All Devices"` action. |
+| `/showtimes/:showtimeId/seats` | `ShowtimeSeatsPlaceholderPage` | Public | Route params | Graceful Phase 2 preview card describing interactive SVG seat map + Redis/Postgres lock engine with back button. |
+| `/organizer` | `OrganizerPlaceholderPage` | `RoleGuard(['ORGANIZER', 'ADMIN'])` | `authApi.organizerSummary` | Live RBAC verification badge from backend `/api/v1/organizer/summary`, catalog count, Phase 5 roadmap; shows `Access Restricted (403)` for `USER`. |
+| `/admin` | `AdminPlaceholderPage` | `RoleGuard(['ADMIN'])` | `authApi.adminOverview` | Live RBAC verification badge from backend `/api/v1/admin/overview`, platform stats, Phase 5 roadmap; shows `Access Restricted (403)` for `USER`/`ORGANIZER`. |
+| `/resale` | `ResalePlaceholderPage` | Public | Static informational | Phase 4 Verified Fan Resale preview card explaining 115% price cap and rotating QR reissue. |
+| `/reset-password` | `ResetPasswordPage` | Public | `authApi.resetPassword` | Token + new password form paired with Mailpit password-reset link. |
+| `/dev/ui` | `DevUiPage` | Public (Dev workbench) | Static samples + UI stores | Interactive showcase of ShowPass color tokens, buttons, badges, status banners, poster card, skeletons, empty/error states, `<dialog>` modal, drawer sheet, and toast triggers. |
+| `*` | `NotFoundPage` | Public | None | Accessible 404 screen with Home and Explore CTAs. |

@@ -546,10 +546,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** City-personalized home feed shelves (Phase 1C) */
+        /** City-personalized home feed shelves */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    city?: string;
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -561,7 +563,9 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["HomeFeedResponse"];
+                    };
                 };
             };
         };
@@ -580,7 +584,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List active cities (Phase 1C) */
+        /** List active cities */
         get: {
             parameters: {
                 query?: never;
@@ -595,7 +599,9 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["CityDto"][];
+                    };
                 };
             };
         };
@@ -614,10 +620,24 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Browse events with filters, sorting, and cursor pagination (Phase 1C) */
+        /** Browse events with filters, sorting, and cursor pagination */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    city?: string;
+                    category?: components["schemas"]["EventCategory"];
+                    genre?: string;
+                    language?: string;
+                    dateFrom?: string;
+                    dateTo?: string;
+                    minPrice?: number;
+                    maxPrice?: number;
+                    q?: string;
+                    sort?: "popularity" | "date" | "price_asc" | "price_desc";
+                    /** @description Opaque cursor token for keyset pagination */
+                    cursor?: components["parameters"]["CursorParam"];
+                    limit?: components["parameters"]["LimitParam"];
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -629,7 +649,9 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["EventPageResponse"];
+                    };
                 };
             };
         };
@@ -648,7 +670,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get event details and grouped showtimes (Phase 1C) */
+        /** Get event details and showtimes grouped by venue and date */
         get: {
             parameters: {
                 query?: never;
@@ -665,8 +687,11 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["EventDetailResponse"];
+                    };
                 };
+                404: components["responses"]["ProblemResponse"];
             };
         };
         put?: never;
@@ -684,7 +709,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get artist/team/performer profile and upcoming events (Phase 1C) */
+        /** Get artist/team/performer profile and upcoming events */
         get: {
             parameters: {
                 query?: never;
@@ -701,8 +726,11 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["AttractionDetailResponse"];
+                    };
                 };
+                404: components["responses"]["ProblemResponse"];
             };
         };
         put?: never;
@@ -720,7 +748,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get venue profile and upcoming showtimes (Phase 1C) */
+        /** Get venue profile and upcoming showtimes */
         get: {
             parameters: {
                 query?: never;
@@ -737,8 +765,11 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["VenueDetailResponse"];
+                    };
                 };
+                404: components["responses"]["ProblemResponse"];
             };
         };
         put?: never;
@@ -756,10 +787,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Autocomplete suggestions grouped by events, attractions, and venues (Phase 1C) */
+        /** Autocomplete suggestions grouped by events, attractions, and venues */
         get: {
             parameters: {
-                query?: never;
+                query: {
+                    q: string;
+                    city?: string;
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -771,7 +805,142 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["SearchSuggestResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/search/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search events using weighted full-text and trigram typo tolerance */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    city?: string;
+                    category?: components["schemas"]["EventCategory"];
+                    genre?: string;
+                    language?: string;
+                    dateFrom?: string;
+                    dateTo?: string;
+                    minPrice?: number;
+                    maxPrice?: number;
+                    sort?: "popularity" | "date" | "price_asc" | "price_desc";
+                    /** @description Opaque cursor token for keyset pagination */
+                    cursor?: components["parameters"]["CursorParam"];
+                    limit?: components["parameters"]["LimitParam"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Paginated event search results */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EventPageResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/search/attractions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search attractions/artists using full-text and trigram typo tolerance */
+        get: {
+            parameters: {
+                query: {
+                    q: string;
+                    /** @description Opaque cursor token for keyset pagination */
+                    cursor?: components["parameters"]["CursorParam"];
+                    limit?: components["parameters"]["LimitParam"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Paginated attraction search results */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttractionPageResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/search/venues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search venues using full-text and trigram typo tolerance */
+        get: {
+            parameters: {
+                query: {
+                    q: string;
+                    city?: string;
+                    /** @description Opaque cursor token for keyset pagination */
+                    cursor?: components["parameters"]["CursorParam"];
+                    limit?: components["parameters"]["LimitParam"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Paginated venue search results */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VenuePageResponse"];
+                    };
                 };
             };
         };
@@ -790,10 +959,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List caller favorites (Phase 1C) */
+        /** List caller favorites and follows */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    type?: components["schemas"]["FavoriteTargetType"];
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -805,13 +976,79 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["FavoritesResponse"];
+                    };
                 };
+                401: components["responses"]["ProblemResponse"];
             };
         };
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/favorites/{targetType}/{targetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Favorite an event or follow an attraction/venue */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    targetType: components["schemas"]["FavoriteTargetType"];
+                    targetId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Favorite saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FavoriteMutationResponse"];
+                    };
+                };
+                404: components["responses"]["ProblemResponse"];
+            };
+        };
+        post?: never;
+        /** Unfavorite an event or unfollow an attraction/venue */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    targetType: components["schemas"]["FavoriteTargetType"];
+                    targetId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Favorite removed */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FavoriteMutationResponse"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -1284,6 +1521,247 @@ export interface components {
             message: string;
             /** Format: int64 */
             managedEventCount: number;
+        };
+        /** @enum {string} */
+        EventCategory: "CONCERTS" | "MOVIES" | "SPORTS" | "COMEDY" | "THEATRE" | "WORKSHOPS";
+        /** @enum {string} */
+        EventStatus: "ON_SALE" | "OFF_SALE" | "SOLD_OUT" | "CANCELLED" | "POSTPONED" | "RESCHEDULED";
+        /** @enum {string} */
+        ShowtimeAvailability: "AVAILABLE" | "FILLING_FAST" | "SOLD_OUT";
+        /** @enum {string} */
+        FavoriteTargetType: "EVENT" | "ATTRACTION" | "VENUE";
+        CityDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            state: string;
+            /** Format: double */
+            latitude: number;
+            /** Format: double */
+            longitude: number;
+            popular: boolean;
+        };
+        PriceRangeDto: {
+            /** Format: int64 */
+            minMinorUnits: number;
+            /** Format: int64 */
+            maxMinorUnits: number;
+            currency: string;
+        };
+        EventSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            slug: string;
+            category: components["schemas"]["EventCategory"];
+            genre: string;
+            language: string;
+            posterUrl: string;
+            bannerUrl?: string;
+            status: components["schemas"]["EventStatus"];
+            highDemand: boolean;
+            popularityScore: number;
+            /** Format: date-time */
+            nextShowtimeStart?: string | null;
+            primaryVenueName?: string | null;
+            primaryCityName?: string | null;
+            primaryCitySlug?: string | null;
+            /** Format: int64 */
+            minPriceMinorUnits?: number | null;
+            currency?: string;
+        };
+        FeedShelfDto: {
+            id: string;
+            title: string;
+            subtitle?: string | null;
+            category?: components["schemas"]["EventCategory"];
+            events: components["schemas"]["EventSummaryDto"][];
+        };
+        HomeFeedResponse: {
+            citySlug: string | null;
+            cityName?: string | null;
+            hero: components["schemas"]["EventSummaryDto"][];
+            shelves: components["schemas"]["FeedShelfDto"][];
+        };
+        AttractionSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            primaryGenre: string;
+            imageUrl: string;
+            upcomingEventCount?: number;
+        };
+        VenueSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            cityName: string;
+            citySlug: string;
+            address: string;
+            totalCapacity: number;
+        };
+        ShowtimeSlotDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            startTime: string;
+            /** Format: date-time */
+            endTime: string;
+            status: string;
+            availability: components["schemas"]["ShowtimeAvailability"];
+            availableSeats: number;
+            totalSeats: number;
+            /** Format: int64 */
+            minPriceMinorUnits: number;
+            currency: string;
+            dynamicPricingEnabled?: boolean;
+        };
+        VenueShowtimesGroupDto: {
+            /** Format: uuid */
+            venueId: string;
+            name: string;
+            slug: string;
+            cityName: string;
+            citySlug?: string;
+            address: string;
+            /** Format: double */
+            latitude: number;
+            /** Format: double */
+            longitude: number;
+            timezone: string;
+            parkingInfo?: string | null;
+            accessibilityInfo?: string | null;
+            showtimes: components["schemas"]["ShowtimeSlotDto"][];
+        };
+        EventDetailResponse: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            slug: string;
+            description: string;
+            category: components["schemas"]["EventCategory"];
+            genre: string;
+            language: string;
+            durationMins: number;
+            ageRating?: string | null;
+            posterUrl: string;
+            bannerUrl: string;
+            tags: string[];
+            highDemand: boolean;
+            ticketLimitPerOrder: number;
+            info?: string | null;
+            pleaseNote?: string | null;
+            accessibilityInfo?: string | null;
+            /** Format: date-time */
+            onSaleAt?: string | null;
+            status: components["schemas"]["EventStatus"];
+            priceRange?: components["schemas"]["PriceRangeDto"];
+            attractions: components["schemas"]["AttractionSummaryDto"][];
+            showtimesByVenue: components["schemas"]["VenueShowtimesGroupDto"][];
+            relatedEvents: components["schemas"]["EventSummaryDto"][];
+        };
+        AttractionDetailResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            bio: string;
+            primaryGenre: string;
+            imageUrl: string;
+            bannerUrl: string;
+            socialLinks: {
+                [key: string]: string;
+            };
+            /** Format: int64 */
+            followerCount: number;
+            following: boolean;
+            upcomingEvents: components["schemas"]["EventSummaryDto"][];
+        };
+        VenueSectionSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            tierType: string;
+            /** Format: int64 */
+            basePriceMinorUnits: number;
+            currency: string;
+            colorHex: string;
+            kind: string;
+            capacity?: number;
+        };
+        VenueDetailResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            cityName: string;
+            citySlug: string;
+            address: string;
+            /** Format: double */
+            latitude: number;
+            /** Format: double */
+            longitude: number;
+            timezone: string;
+            parkingInfo?: string | null;
+            accessibilityInfo?: string | null;
+            totalCapacity: number;
+            /** Format: int64 */
+            followerCount: number;
+            following: boolean;
+            sections: components["schemas"]["VenueSectionSummaryDto"][];
+            upcomingEvents: components["schemas"]["EventSummaryDto"][];
+        };
+        SuggestItemDto: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            slug: string;
+            type: components["schemas"]["FavoriteTargetType"];
+            subtitle?: string | null;
+            imageUrl?: string | null;
+        };
+        SearchSuggestResponse: {
+            query: string;
+            events: components["schemas"]["SuggestItemDto"][];
+            attractions: components["schemas"]["SuggestItemDto"][];
+            venues: components["schemas"]["SuggestItemDto"][];
+        };
+        EventPageResponse: {
+            items: components["schemas"]["EventSummaryDto"][];
+            page: components["schemas"]["CursorPageInfo"];
+        };
+        AttractionPageResponse: {
+            items: components["schemas"]["AttractionSummaryDto"][];
+            page: components["schemas"]["CursorPageInfo"];
+        };
+        VenuePageResponse: {
+            items: components["schemas"]["VenueSummaryDto"][];
+            page: components["schemas"]["CursorPageInfo"];
+        };
+        FavoriteMutationResponse: {
+            targetType: components["schemas"]["FavoriteTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            favorited: boolean;
+            /** Format: int64 */
+            followerCount: number;
+        };
+        FavoriteEntryDto: {
+            targetType: components["schemas"]["FavoriteTargetType"];
+            /** Format: uuid */
+            targetId: string;
+            slug: string;
+            title: string;
+            subtitle?: string | null;
+            imageUrl?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        FavoritesResponse: {
+            items: components["schemas"]["FavoriteEntryDto"][];
         };
     };
     responses: {

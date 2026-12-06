@@ -365,7 +365,7 @@ export function ShowtimeSeatsPage() {
       <div className="mx-auto max-w-[1280px] px-4 py-12">
         <ErrorState
           title="Could not load showtime seat map"
-          description="Verify the showtime exists and the ShowPass backend is reachable."
+          description="Verify the showtime exists and the ShowTime backend is reachable."
           onRetry={() => seatMapQuery.refetch()}
         />
       </div>

@@ -21,8 +21,8 @@ function upsertMetaTag(attrName: 'name' | 'property', key: string, content: stri
  */
 export function usePageMeta({ title, description, image }: PageMetaOptions) {
   useEffect(() => {
-    document.title = `${title} | ShowPass`;
-    upsertMetaTag('property', 'og:title', `${title} | ShowPass`);
+    document.title = `${title} | ShowTime`;
+    upsertMetaTag('property', 'og:title', `${title} | ShowTime`);
     if (description) {
       upsertMetaTag('name', 'description', description);
       upsertMetaTag('property', 'og:description', description);

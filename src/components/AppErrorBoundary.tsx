@@ -39,7 +39,7 @@ export class AppErrorBoundary extends Component<Props, State> {
             </div>
             <h1 className="font-display text-xl font-bold text-foreground">Something went wrong</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              ShowPass ran into an unexpected display error. Reload to restore your session safely.
+              ShowTime ran into an unexpected display error. Reload to restore your session safely.
             </p>
             {this.state.errorMessage && (
               <p className="mt-3 rounded-md bg-surface-muted px-3 py-2 text-xs text-muted-foreground">
@@ -49,7 +49,7 @@ export class AppErrorBoundary extends Component<Props, State> {
             <div className="mt-6 flex justify-center">
               <Button onClick={this.handleReload}>
                 <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
-                Return to ShowPass
+                Return to ShowTime
               </Button>
             </div>
           </div>

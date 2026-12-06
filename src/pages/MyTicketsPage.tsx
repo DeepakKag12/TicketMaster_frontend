@@ -16,7 +16,7 @@ import { useAuthStore } from '@/stores/auth-store';
 import { useToastStore } from '@/stores/toast-store';
 
 export function MyTicketsPage() {
-  usePageMeta({ title: 'My Tickets — ShowPass' });
+  usePageMeta({ title: 'My Tickets — ShowTime' });
   const queryClient = useQueryClient();
   const accessToken = useAuthStore((s) => s.accessToken);
   const pushToast = useToastStore((s) => s.push);
@@ -322,7 +322,7 @@ export function MyTicketsPage() {
           >
             <h2 className="font-display text-lg font-bold">Transfer Ticket</h2>
             <p className="text-xs text-muted-foreground">
-              Enter the recipient&apos;s ShowPass email. Once accepted, your current QR code is
+              Enter the recipient&apos;s ShowTime email. Once accepted, your current QR code is
               invalidated immediately.
             </p>
             <input

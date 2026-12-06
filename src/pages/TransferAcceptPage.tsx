@@ -17,12 +17,12 @@ export function TransferAcceptPage() {
   const pushToast = useToastStore((s) => s.push);
   const [error, setError] = useState<string | null>(null);
 
-  usePageMeta({ title: 'Accept Ticket Transfer — ShowPass' });
+  usePageMeta({ title: 'Accept Ticket Transfer — ShowTime' });
 
   const acceptMutation = useMutation({
     mutationFn: () => ordersApi.acceptTransfer(token),
     onSuccess: () => {
-      pushToast({ variant: 'success', title: 'Ticket added to your ShowPass wallet!' });
+      pushToast({ variant: 'success', title: 'Ticket added to your ShowTime wallet!' });
       navigate('/my-tickets', { replace: true });
     },
     onError: (err) => {
@@ -40,7 +40,7 @@ export function TransferAcceptPage() {
           Accept Ticket Transfer
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Accepting rotates the SafeTix QR secret and moves ownership into your ShowPass account.
+          Accepting rotates the SafeTix QR secret and moves ownership into your ShowTime account.
         </p>
 
         {error && (

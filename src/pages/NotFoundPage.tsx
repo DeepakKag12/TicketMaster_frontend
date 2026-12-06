@@ -12,7 +12,7 @@ export function NotFoundPage() {
       <EmptyState
         icon={<Compass className="h-6 w-6 text-primary" aria-hidden="true" />}
         title="Page not found (404)"
-        description="That URL does not exist on ShowPass. Head back to live discovery or browse all cities."
+        description="That URL does not exist on ShowTime. Head back to live discovery or browse all cities."
         action={
           <>
             <Button asChild>

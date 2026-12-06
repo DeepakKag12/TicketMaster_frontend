@@ -14,7 +14,7 @@ import { useAuthStore } from '@/stores/auth-store';
 import { useToastStore } from '@/stores/toast-store';
 
 export function ResaleMarketplacePage() {
-  usePageMeta({ title: 'Verified Fan Resale — ShowPass' });
+  usePageMeta({ title: 'Verified Fan Resale — ShowTime' });
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const user = useAuthStore((s) => s.user);

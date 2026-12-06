@@ -37,7 +37,7 @@ export function FavoritesPage() {
               My Favorites & Following
             </h1>
             <p className="text-sm text-muted-foreground">
-              Saved events, artists, teams, and venues synced to your ShowPass account.
+              Saved events, artists, teams, and venues synced to your ShowTime account.
             </p>
           </div>
           <Button asChild variant="outline">

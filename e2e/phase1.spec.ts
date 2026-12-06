@@ -108,7 +108,7 @@ test.describe('Phase 1 Full-Stack Journey & Responsive UI', () => {
     // Dev UI Style Guide screenshot
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/dev/ui');
-    await expect(page.getByRole('heading', { name: 'ShowTime UI Style Guide' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'ShowPass UI Style Guide' })).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, 'dev-ui.png'),
       fullPage: true,

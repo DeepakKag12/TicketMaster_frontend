@@ -3,7 +3,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   VITE_API_BASE_URL: z.string().url().default('http://localhost:8080/api/v1'),
   VITE_WS_BASE_URL: z.string().url().default('http://localhost:8080/ws'),
-  VITE_APP_NAME: z.string().min(1).default('ShowTime'),
+  VITE_APP_NAME: z.string().min(1).default('ShowPass'),
   VITE_DEFAULT_CITY: z.string().min(1).default('Mumbai'),
   VITE_PAYMENT_PUBLIC_KEY: z.string().optional(),
   VITE_GOOGLE_CLIENT_ID: z.string().optional(),

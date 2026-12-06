@@ -21,7 +21,7 @@ export function CheckoutPage() {
   const user = useAuthStore((s) => s.user);
   const pushToast = useToastStore((s) => s.push);
 
-  usePageMeta({ title: 'Checkout — ShowTime' });
+  usePageMeta({ title: 'Checkout — ShowPass' });
 
   const holdQuery = useQuery({
     queryKey: ['hold', holdToken],
@@ -183,7 +183,7 @@ export function CheckoutPage() {
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <CreditCard className="h-4 w-4 text-primary" />
-                ShowTime Mock Payment Gateway
+                ShowPass Mock Payment Gateway
               </span>
               <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                 <Lock className="h-3.5 w-3.5" />
@@ -237,7 +237,7 @@ export function CheckoutPage() {
               className="mt-0.5 h-4 w-4 rounded border"
             />
             <span>
-              I accept the ShowTime terms of sale, event refund policy, and rotating QR
+              I accept the ShowPass terms of sale, event refund policy, and rotating QR
               anti-scalping guidelines.
             </span>
           </label>

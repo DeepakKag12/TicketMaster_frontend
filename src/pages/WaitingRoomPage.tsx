@@ -157,7 +157,7 @@ export function WaitingRoomPage() {
           Sign in to enter the waiting room
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          One queue spot is reserved per verified ShowTime account for fair high-demand drops.
+          One queue spot is reserved per verified ShowPass account for fair high-demand drops.
         </p>
         <button
           type="button"

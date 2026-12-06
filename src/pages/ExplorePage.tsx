@@ -98,7 +98,7 @@ export function ExplorePage() {
         ? `${filters.category} Events`
         : 'Explore Live Events',
     description:
-      'Search concerts, cricket matches, stand-up comedy, artists, and venues on ShowTime.',
+      'Search concerts, cricket matches, stand-up comedy, artists, and venues on ShowPass.',
   });
 
   const allEvents = useMemo(

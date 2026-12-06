@@ -10,7 +10,7 @@ import { formatInr, formatShowDate, formatShowTime } from '@/lib/utils';
 
 export function OrderConfirmationPage() {
   const { orderId = '' } = useParams<{ orderId: string }>();
-  usePageMeta({ title: 'Order Confirmed — ShowTime' });
+  usePageMeta({ title: 'Order Confirmed — ShowPass' });
 
   const orderQuery = useQuery({
     queryKey: ['order', orderId],

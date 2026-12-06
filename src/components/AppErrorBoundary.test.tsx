@@ -17,7 +17,7 @@ describe('AppErrorBoundary', () => {
 
     expect(screen.getByText('Something went wrong')).toBeInTheDocument();
     expect(screen.getByText('Test render boom')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /return to showtime/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /return to showpass/i })).toBeInTheDocument();
     spy.mockRestore();
   });
 });

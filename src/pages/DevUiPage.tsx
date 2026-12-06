@@ -44,7 +44,7 @@ export function DevUiPage() {
   return (
     <div className="mx-auto max-w-[1280px] space-y-10 px-4 py-8">
       <header className="space-y-1 border-b pb-4">
-        <h1 className="font-display text-3xl font-extrabold">ShowTime UI Style Guide</h1>
+        <h1 className="font-display text-3xl font-extrabold">ShowPass UI Style Guide</h1>
         <p className="text-sm text-muted-foreground">
           Original Crimson Rose (#E23758) design tokens, typography hierarchy, and accessible
           primitives.

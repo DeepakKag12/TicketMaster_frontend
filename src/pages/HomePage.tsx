@@ -39,7 +39,7 @@ export function HomePage() {
   usePageMeta({
     title: cityName ? `Live Events in ${cityName}` : 'Live Events Across India',
     description:
-      'Book concerts, T20 cricket, stand-up comedy, theatre, IMAX films, and live workshops across India on ShowTime.',
+      'Book concerts, T20 cricket, stand-up comedy, theatre, IMAX films, and live workshops across India on ShowPass.',
   });
 
   return (
@@ -88,7 +88,7 @@ export function HomePage() {
       {isError && (
         <ErrorState
           title="Could not load the home feed"
-          description="Check that the ShowTime API is reachable and try again."
+          description="Check that the ShowPass API is reachable and try again."
           onRetry={() => refetch()}
         />
       )}

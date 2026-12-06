@@ -8,7 +8,6 @@ const OUT_DIR = path.resolve(process.cwd(), `docs/screenshots/${PHASE}`);
 const ROUTES = [
   { name: 'home', path: '/' },
   { name: 'explore', path: '/explore' },
-  { name: 'resale', path: '/resale' },
 ];
 
 test.describe(`UI Redesign ${PHASE} screenshots`, () => {

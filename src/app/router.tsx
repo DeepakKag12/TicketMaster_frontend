@@ -13,7 +13,6 @@ import { MyTicketsPage } from '@/pages/MyTicketsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OrderConfirmationPage } from '@/pages/OrderConfirmationPage';
 import { OrganizerPage } from '@/pages/OrganizerPage';
-import { ResaleMarketplacePage } from '@/pages/ResaleMarketplacePage';
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 import { ScannerPage } from '@/pages/ScannerPage';
 import { ShowtimeSeatsPage } from '@/pages/ShowtimeSeatsPage';
@@ -49,7 +48,6 @@ const router = createBrowserRouter([
       { path: '/organizer', element: <OrganizerPage /> },
       { path: '/scanner', element: <ScannerPage /> },
       { path: '/admin', element: <AdminPage /> },
-      { path: '/resale', element: <ResaleMarketplacePage /> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
       { path: '/dev/ui', element: <DevUiPage /> },
       { path: '*', element: <NotFoundPage /> },

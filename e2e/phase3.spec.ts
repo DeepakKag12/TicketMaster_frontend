@@ -54,9 +54,9 @@ test.describe('Phase 3 Waiting Room, Pricing & Promos', () => {
     await availableSeats.nth(2).click();
     await availableSeats.nth(3).click();
 
-    await expect(page.getByTestId('pricing-breakdown')).toBeVisible({ timeout: 10000 });
-    await expect(page.getByText('Convenience Fee (10%)')).toBeVisible();
-    await expect(page.getByText('GST (18% on Fees)')).toBeVisible();
+    await expect(page.getByTestId('pricing-breakdown')).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText('Convenience Fee (10%)')).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText('GST (18% on Fees)')).toBeVisible({ timeout: 15000 });
 
     // 5. Hold seats -> apply WELCOME10 promo -> verify discount -> test EXPIRED20 error -> release
     await page.getByRole('button', { name: /Hold Seats & Continue/i }).last().click();

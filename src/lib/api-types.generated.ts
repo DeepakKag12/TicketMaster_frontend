@@ -2678,6 +2678,7 @@ export interface components {
             eventId: string;
             eventTitle: string;
             eventSlug: string;
+            eventCategory?: components["schemas"]["EventCategory"];
             venueName: string;
             cityName: string;
             timezone: string;

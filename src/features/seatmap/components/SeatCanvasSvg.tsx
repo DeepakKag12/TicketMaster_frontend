@@ -18,6 +18,7 @@ interface SeatCanvasSvgProps {
   accessibleOnly: boolean;
   maxPriceFilter?: number;
   onToggleSeat: (seat: SeatMapItemDto) => void;
+  category?: 'CONCERTS' | 'SPORTS' | 'COMEDY' | 'THEATRE' | 'MOVIES' | 'WORKSHOPS';
 }
 
 const CELL_W = 28;
@@ -35,6 +36,7 @@ export function SeatCanvasSvg({
   accessibleOnly,
   maxPriceFilter,
   onToggleSeat,
+  category,
 }: SeatCanvasSvgProps) {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -380,25 +382,60 @@ export function SeatCanvasSvg({
             transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}
             style={{ transformOrigin: 'center top' }}
           >
-            {/* Curved Stage Banner */}
-            <path
-              d={`M ${layout.canvasWidth * 0.18} 54 Q ${layout.canvasWidth * 0.5} 14 ${layout.canvasWidth * 0.82} 54`}
-              fill="none"
-              stroke="var(--accent-primary)"
-              strokeWidth="6"
-              strokeLinecap="round"
-            />
-            <text
-              x={layout.canvasWidth / 2}
-              y={58}
-              textAnchor="middle"
-              fill="var(--text-muted)"
-              fontSize="11"
-              fontWeight="700"
-              letterSpacing="3"
-            >
-              STAGE / SCREEN THIS WAY
-            </text>
+            {/* Category-Specific Stage / Screen Banner */}
+            {category === 'MOVIES' ? (
+              <text
+                x={layout.canvasWidth / 2}
+                y={46}
+                textAnchor="middle"
+                fill="var(--text-muted)"
+                fontSize="10"
+                fontWeight="700"
+                letterSpacing="3"
+              >
+                HALL ENTRANCE / REAR
+              </text>
+            ) : (
+              <>
+                <path
+                  d={`M ${layout.canvasWidth * 0.18} 54 Q ${layout.canvasWidth * 0.5} 14 ${layout.canvasWidth * 0.82} 54`}
+                  fill="none"
+                  stroke="var(--accent-primary)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+                {category === 'CONCERTS' && (
+                  <rect
+                    x={layout.canvasWidth * 0.44}
+                    y={34}
+                    width={layout.canvasWidth * 0.12}
+                    height={26}
+                    rx="6"
+                    fill="var(--accent-primary)"
+                    fillOpacity="0.22"
+                    stroke="var(--accent-primary)"
+                    strokeWidth="1.5"
+                  />
+                )}
+                <text
+                  x={layout.canvasWidth / 2}
+                  y={58}
+                  textAnchor="middle"
+                  fill="var(--text-muted)"
+                  fontSize="11"
+                  fontWeight="700"
+                  letterSpacing="3"
+                >
+                  {category === 'SPORTS'
+                    ? 'GROUND / BOUNDARY THIS WAY'
+                    : category === 'CONCERTS'
+                      ? 'MAIN STAGE & FAN PIT'
+                      : category === 'COMEDY' || category === 'THEATRE'
+                        ? 'SPOTLIGHT STAGE THIS WAY'
+                        : 'STAGE / SCREEN THIS WAY'}
+                </text>
+              </>
+            )}
 
             {/* Sections & Seats */}
             {layout.sectionBoxes.map((box) => {
@@ -586,6 +623,29 @@ export function SeatCanvasSvg({
                 </g>
               );
             })}
+
+            {category === 'MOVIES' && (
+              <g transform={`translate(0, ${layout.canvasHeight - 44})`}>
+                <path
+                  d={`M ${layout.canvasWidth * 0.16} 12 Q ${layout.canvasWidth * 0.5} 34 ${layout.canvasWidth * 0.84} 12`}
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                <text
+                  x={layout.canvasWidth / 2}
+                  y={36}
+                  textAnchor="middle"
+                  fill="var(--text-muted)"
+                  fontSize="10"
+                  fontWeight="700"
+                  letterSpacing="2.5"
+                >
+                  ALL EYES THIS WAY PLEASE! (SCREEN)
+                </text>
+              </g>
+            )}
           </g>
         </svg>
       </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Download, QrCode, RefreshCw, Send, Tag } from 'lucide-react';
+import { Download, QrCode, RefreshCw, Send } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -33,8 +33,6 @@ export function MyTicketsPage() {
   const [qrTicket, setQrTicket] = useState<TicketResponse | null>(null);
   const [transferTicket, setTransferTicket] = useState<TicketResponse | null>(null);
   const [transferEmail, setTransferEmail] = useState('');
-  const [resaleTicket, setResaleTicket] = useState<TicketResponse | null>(null);
-  const [askingRupees, setAskingRupees] = useState('');
 
   const transferMutation = useMutation({
     mutationFn: ({ ticketId, email }: { ticketId: string; email: string }) =>
@@ -62,33 +60,6 @@ export function MyTicketsPage() {
     mutationFn: (transferId: string) => ordersApi.cancelTransfer(transferId),
     onSuccess: () => {
       pushToast({ variant: 'info', title: 'Pending transfer cancelled' });
-      void queryClient.invalidateQueries({ queryKey: ['my-tickets'] });
-    },
-  });
-
-  const listResaleMutation = useMutation({
-    mutationFn: ({ ticketId, minor }: { ticketId: string; minor: number }) =>
-      ordersApi.createResaleListing(ticketId, minor),
-    onSuccess: () => {
-      pushToast({ variant: 'success', title: 'Ticket listed on verified resale marketplace!' });
-      setResaleTicket(null);
-      setAskingRupees('');
-      void queryClient.invalidateQueries({ queryKey: ['my-tickets'] });
-      void queryClient.invalidateQueries({ queryKey: ['resale-listings'] });
-    },
-    onError: (err) => {
-      pushToast({
-        variant: 'error',
-        title: 'Could not list ticket',
-        description: err instanceof ApiError ? err.message : 'Check 110% face-value cap.',
-      });
-    },
-  });
-
-  const cancelResaleMutation = useMutation({
-    mutationFn: (listingId: string) => ordersApi.cancelResaleListing(listingId),
-    onSuccess: () => {
-      pushToast({ variant: 'info', title: 'Resale listing removed' });
       void queryClient.invalidateQueries({ queryKey: ['my-tickets'] });
     },
   });
@@ -197,17 +168,6 @@ export function MyTicketsPage() {
               <Send className="h-4 w-4" />
               Transfer
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                setResaleTicket(t);
-                setAskingRupees(String(Math.round(t.faceValueMinorUnits / 100)));
-              }}
-            >
-              <Tag className="h-4 w-4" />
-              Sell
-            </Button>
           </>
         )}
         {t.status === 'TRANSFER_PENDING' && t.pendingTransferId && (
@@ -217,15 +177,6 @@ export function MyTicketsPage() {
             onClick={() => cancelTransferMutation.mutate(t.pendingTransferId!)}
           >
             Cancel Transfer
-          </Button>
-        )}
-        {t.status === 'RESALE_LISTED' && t.activeResaleListingId && (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => cancelResaleMutation.mutate(t.activeResaleListingId!)}
-          >
-            Remove Listing
           </Button>
         )}
       </div>
@@ -339,47 +290,6 @@ export function MyTicketsPage() {
               </Button>
               <Button type="submit" isLoading={transferMutation.isPending}>
                 Send Transfer
-              </Button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      {/* Capped Resale Modal */}
-      {resaleTicket && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
-        >
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const minor = Math.round(Number(askingRupees) * 100);
-              listResaleMutation.mutate({ ticketId: resaleTicket.id, minor });
-            }}
-            className="w-full max-w-md space-y-4 rounded-2xl border bg-surface p-6 shadow-elevated"
-          >
-            <h2 className="font-display text-lg font-bold">List on Fan Resale</h2>
-            <p className="text-xs text-muted-foreground">
-              Face value: {formatInr(resaleTicket.faceValueMinorUnits)}. Anti-scalping cap: max{' '}
-              {formatInr(Math.round(resaleTicket.faceValueMinorUnits * 1.1))} (110%).
-            </p>
-            <input
-              type="number"
-              required
-              min={100}
-              value={askingRupees}
-              onChange={(e) => setAskingRupees(e.target.value)}
-              placeholder="Asking price in INR"
-              className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
-            />
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={() => setResaleTicket(null)}>
-                Cancel
-              </Button>
-              <Button type="submit" isLoading={listResaleMutation.isPending}>
-                List Ticket
               </Button>
             </div>
           </form>

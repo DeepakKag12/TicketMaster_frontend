@@ -195,7 +195,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       to={cat.to}
                       aria-current={isActive ? 'page' : undefined}
                       className={`transition-colors hover:text-white ${
-                        isActive ? 'font-semibold text-indigo-300' : ''
+                        isActive ? 'font-semibold text-rose-300' : ''
                       }`}
                     >
                       {cat.label}
@@ -205,9 +205,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               })}
             </ul>
             <div className="flex items-center gap-5 text-slate-300">
-              <Link to="/resale" className="hover:text-white">
-                Resale
-              </Link>
               <Link to="/organizer" className="hover:text-white">
                 List Your Show
               </Link>

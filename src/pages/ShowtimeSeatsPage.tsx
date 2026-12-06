@@ -23,6 +23,8 @@ import { ExpiredHoldModal } from '@/features/seatmap/components/ExpiredHoldModal
 import { HoldCountdownBanner } from '@/features/seatmap/components/HoldCountdownBanner';
 import { SeatCanvasSvg } from '@/features/seatmap/components/SeatCanvasSvg';
 import { SeatTraySidebar } from '@/features/seatmap/components/SeatTraySidebar';
+import { SportsStadiumView } from '@/features/seatmap/components/SportsStadiumView';
+import { WorkshopPassPicker } from '@/features/seatmap/components/WorkshopPassPicker';
 import { useSeatRealtime } from '@/features/seatmap/hooks/use-seat-realtime';
 import { ApiError } from '@/lib/api-client';
 import { usePageMeta } from '@/lib/use-page-meta';
@@ -62,6 +64,7 @@ export function ShowtimeSeatsPage() {
   const [maxPriceFilter, setMaxPriceFilter] = useState<number | undefined>(undefined);
   const [gaSectionId, setGaSectionId] = useState<string>('');
   const [gaQty, setGaQty] = useState<number>(2);
+  const [selectedStandId, setSelectedStandId] = useState<string | null>(null);
   const [activeHold, setActiveHold] = useState<HoldResponse | null>(null);
   const [expiredModalOpen, setExpiredModalOpen] = useState<boolean>(false);
   const [suggestions, setSuggestions] = useState<SuggestedAlternativeDto[]>([]);
@@ -209,8 +212,15 @@ export function ShowtimeSeatsPage() {
   };
 
   const holdMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: (gaOverride?: { sectionId: string; quantity: number }) => {
       const idempotencyKey = crypto.randomUUID();
+      if (gaOverride) {
+        return seatmapApi.acquireHold(showtimeId, idempotencyKey, {
+          mode: 'GENERAL_ADMISSION',
+          sectionId: gaOverride.sectionId,
+          quantity: gaOverride.quantity,
+        });
+      }
       if (mode === 'MANUAL') {
         return seatmapApi.acquireHold(showtimeId, idempotencyKey, {
           mode: 'MANUAL',
@@ -507,16 +517,63 @@ export function ShowtimeSeatsPage() {
         ))}
       </div>
 
-      {/* Main Split Workspace: SVG Canvas + Selection Tray */}
+      {/* Main Split Workspace: Category-Specific Seat/Stand/Pass Picker + Selection Tray */}
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <SeatCanvasSvg
-          sections={data.sections}
-          seats={data.seats}
-          selectedSeatIds={draftSet}
-          accessibleOnly={accessibleOnly}
-          maxPriceFilter={maxPriceFilter}
-          onToggleSeat={handleToggleSeat}
-        />
+        {data.showtime.eventCategory === 'SPORTS' ? (
+          <SportsStadiumView
+            sections={data.sections}
+            seats={data.seats}
+            selectedStandId={selectedStandId}
+            onSelectStand={setSelectedStandId}
+            selectedSeatIds={draftSet}
+            accessibleOnly={accessibleOnly}
+            maxPriceFilter={maxPriceFilter}
+            onToggleSeat={handleToggleSeat}
+            gaQty={gaQty}
+            maxOrderQty={maxLimit}
+            onChangeGaQty={setGaQty}
+            onHoldGaStand={(sectionId, qty) => {
+              if (!user) {
+                openAuthModal('login', 'Sign in to hold stadium passes');
+                return;
+              }
+              setGaSectionId(sectionId);
+              setGaQty(qty);
+              holdMutation.mutate({ sectionId, quantity: qty });
+            }}
+            isHolding={holdMutation.isPending}
+          />
+        ) : data.showtime.eventCategory === 'WORKSHOPS' ? (
+          <WorkshopPassPicker
+            eventTitle={data.showtime.eventTitle}
+            sections={data.sections}
+            selectedSectionId={gaSectionId}
+            onSelectSection={setGaSectionId}
+            quantity={gaQty}
+            maxOrderQty={maxLimit}
+            onChangeQuantity={setGaQty}
+            onHoldPass={(sectionId, qty) => {
+              if (!user) {
+                openAuthModal('login', 'Sign in to reserve workshop passes');
+                return;
+              }
+              setGaSectionId(sectionId);
+              setGaQty(qty);
+              holdMutation.mutate({ sectionId, quantity: qty });
+            }}
+            isHolding={holdMutation.isPending}
+          />
+        ) : (
+          <SeatCanvasSvg
+            sections={data.sections}
+            seats={data.seats}
+            selectedSeatIds={draftSet}
+            accessibleOnly={accessibleOnly}
+            maxPriceFilter={maxPriceFilter}
+            onToggleSeat={handleToggleSeat}
+            category={data.showtime.eventCategory}
+          />
+        )}
 
         <SeatTraySidebar
           mode={mode}
